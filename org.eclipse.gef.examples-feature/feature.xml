@@ -66,6 +66,10 @@
          version="0.0.0"/>
 
    <plugin
+         id="org.eclipse.gef.examples.theming"
+         version="0.0.0"/>
+
+   <plugin
          id="org.eclipse.gef.examples.ui.capabilities"
          version="0.0.0"/>
 

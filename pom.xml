@@ -398,6 +398,7 @@
 		<module>org.eclipse.gef.examples.logic</module>
 		<module>org.eclipse.gef.examples.shapes</module>
 		<module>org.eclipse.gef.examples.text</module>
+		<module>org.eclipse.gef.examples.theming</module>
 		<module>org.eclipse.gef.examples.ui.capabilities</module>
 		<module>org.eclipse.gef.examples.ui.pde</module>
 		<module>org.eclipse.zest.examples</module>

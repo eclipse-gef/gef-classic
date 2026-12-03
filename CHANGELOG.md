@@ -11,6 +11,9 @@
 
 ## GEF
 
+- New theming example view (`org.eclipse.gef.examples.theming`) to try out
+  the colors of GEF and the platform in light and dark themes.
+
 ## Zest
 
 # GEF Classic 3.29.0
