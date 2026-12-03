@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         point="org.eclipse.ui.views">
+      <category
+            id="org.eclipse.gef.examples.theming.category"
+            name="%View-Category">
+      </category>
+      <view
+            id="org.eclipse.gef.examples.theming.view"
+            name="%View-Name"
+            category="org.eclipse.gef.examples.theming.category"
+            class="org.eclipse.gef.examples.theming.ThemingView"
+            icon="icons/theming.svg">
+      </view>
+   </extension>
+   <extension
+         point="org.eclipse.ui.themes">
+      <themeElementCategory
+            id="org.eclipse.gef.examples.theming.colors"
+            label="%ColorCategory">
+         <description>
+            %ColorCategory-Description
+         </description>
+      </themeElementCategory>
+      <colorDefinition
+            id="org.eclipse.gef.examples.theming.tableHeader"
+            categoryId="org.eclipse.gef.examples.theming.colors"
+            label="%Color-TableHeader"
+            value="220,232,252">
+      </colorDefinition>
+      <colorDefinition
+            id="org.eclipse.gef.examples.theming.primaryKey"
+            categoryId="org.eclipse.gef.examples.theming.colors"
+            label="%Color-PrimaryKey"
+            value="170,110,0">
+      </colorDefinition>
+      <colorDefinition
+            id="org.eclipse.gef.examples.theming.foreignKey"
+            categoryId="org.eclipse.gef.examples.theming.colors"
+            label="%Color-ForeignKey"
+            value="0,120,105">
+      </colorDefinition>
+   </extension>
+   <extension
+         point="org.eclipse.e4.ui.css.swt.theme">
+      <stylesheet
+            uri="css/theming_dark.css">
+         <themeid refid="org.eclipse.e4.ui.css.theme.e4_dark"/>
+      </stylesheet>
+   </extension>
+</plugin>
