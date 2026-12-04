@@ -4,7 +4,7 @@ Bundle-Name: %Plugin.name
 Bundle-SymbolicName: org.eclipse.zest.core;singleton:=true
 Bundle-Vendor: %Plugin.providerName
 Bundle-Localization: plugin
-Bundle-Version: 1.19.100.qualifier
+Bundle-Version: 1.19.200.qualifier
 Require-Bundle: org.eclipse.zest.layouts,
  org.eclipse.jface;bundle-version="[3.34.0,4.0.0)",
  org.eclipse.ui;bundle-version="[3.2.0,4.0.0)";resolution:=optional,
