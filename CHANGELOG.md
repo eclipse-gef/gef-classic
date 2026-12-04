@@ -1,3 +1,16 @@
+# GEF Classic 3.31.0
+
+## Draw2D
+
+## GEF
+
+- New theming example view (`org.eclipse.gef.examples.theming`) to try out
+  the colors of GEF and the platform in light and dark themes.
+
+## Zest
+
+# GEF Classic 3.29.0
+
 # GEF Classic 3.30.0
 
 ## Draw2D
@@ -10,9 +23,6 @@
   in the `org.eclipse.draw2d.svg` bundle.
 
 ## GEF
-
-- New theming example view (`org.eclipse.gef.examples.theming`) to try out
-  the colors of GEF and the platform in light and dark themes.
 
 ## Zest
 
