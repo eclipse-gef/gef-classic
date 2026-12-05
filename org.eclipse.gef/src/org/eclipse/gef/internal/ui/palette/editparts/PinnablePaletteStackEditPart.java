@@ -24,7 +24,6 @@ import org.eclipse.gef.GraphicalEditPart;
 import org.eclipse.gef.Request;
 import org.eclipse.gef.palette.PaletteListener;
 import org.eclipse.gef.palette.PaletteStack;
-import org.eclipse.gef.ui.palette.editparts.IPinnableEditPart;
 import org.eclipse.gef.ui.palette.editparts.PaletteEditPart;
 
 /**
@@ -35,7 +34,7 @@ import org.eclipse.gef.ui.palette.editparts.PaletteEditPart;
  * @author Whitney Sorenson, crevells
  * @since 3.4
  */
-public class PinnablePaletteStackEditPart extends PaletteEditPart implements IPaletteStackEditPart, IPinnableEditPart {
+public class PinnablePaletteStackEditPart extends PinnablePaletteEditPart implements IPaletteStackEditPart {
 
 	// listen to see if active tool is changed in the palette
 	private final PaletteListener paletteListener = (palette, tool) -> {

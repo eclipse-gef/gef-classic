@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2000, 2024 IBM Corporation and others.
+ * Copyright (c) 2000, 2026 IBM Corporation and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -50,7 +50,7 @@ import org.eclipse.gef.ui.palette.editparts.PaletteToolbarLayout;
 /**
  * @author Pratik Shah
  */
-public class DrawerFigure extends Figure {
+public class DrawerFigure extends Figure implements IPinnableFigure {
 
 	/** Scrollpane border constant for icon and column layout mode **/
 	protected static final Border SCROLL_PANE_BORDER = new MarginBorder(2, 2, 2, 2);
@@ -476,6 +476,22 @@ public class DrawerFigure extends Figure {
 		}
 
 		pinFigure.setSelected(pinned);
+	}
+
+	/**
+	 * @see IPinnableFigure#setPinnedIcon(Image)
+	 */
+	@Override
+	public void setPinnedIcon(Image icon) {
+		pinFigure.setPinnedIcon(icon);
+	}
+
+	/**
+	 * @see IPinnableFigure#setUnpinnedIcon(Image)
+	 */
+	@Override
+	public void setUnpinnedIcon(Image icon) {
+		pinFigure.setUnpinnedIcon(icon);
 	}
 
 	/**

@@ -34,6 +34,7 @@ import org.eclipse.swt.events.MouseTrackListener;
 import org.eclipse.swt.graphics.Cursor;
 import org.eclipse.swt.graphics.Font;
 import org.eclipse.swt.graphics.GC;
+import org.eclipse.swt.graphics.Image;
 import org.eclipse.swt.graphics.Point;
 import org.eclipse.swt.graphics.Rectangle;
 import org.eclipse.swt.widgets.Canvas;
@@ -56,6 +57,7 @@ import org.eclipse.jface.action.MenuManager;
 import org.eclipse.jface.preference.IPreferenceStore;
 import org.eclipse.jface.resource.ImageDescriptor;
 import org.eclipse.jface.resource.JFaceResources;
+import org.eclipse.jface.resource.ResourceManager;
 import org.eclipse.jface.util.IPropertyChangeListener;
 import org.eclipse.jface.util.TransferDropTargetListener;
 import org.eclipse.ui.IMemento;
@@ -1125,8 +1127,8 @@ public class FlyoutPaletteComposite extends Composite {
 		protected static final Border TOOL_TIP_BORDER = new MarginBorder(0, 2, 0, 2);
 		private TextUtilities textUtilities;
 
-		public TitleLabel(boolean isHorizontal) {
-			super(GEFMessages.Palette_Label, InternalImages.getImage(InternalImages.DESC_PALETTE));
+		public TitleLabel(boolean isHorizontal, Image icon) {
+			super(GEFMessages.Palette_Label, icon);
 			setLabelAlignment(PositionConstants.LEFT);
 			setBorder(BORDER);
 			Label tooltip = new Label(getText());
@@ -1348,7 +1350,8 @@ public class FlyoutPaletteComposite extends Composite {
 		}
 
 		private void init(boolean isHorizontal) {
-			final IFigure contents = new TitleLabel(true);
+			final ResourceManager resourceManager = JFaceResources.managerFor(this);
+			final IFigure contents = new TitleLabel(true, resourceManager.create(InternalImages.DESC_PALETTE));
 			contents.setRequestFocusEnabled(true);
 			contents.setFocusTraversable(true);
 			contents.addFocusListener(new FocusListener() {

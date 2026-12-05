@@ -14,12 +14,17 @@
 package org.eclipse.gef.test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 import org.eclipse.swt.widgets.Shell;
 
+import org.eclipse.jface.resource.ResourceManager;
+
 import org.eclipse.draw2d.Clickable;
 
+import org.eclipse.gef.internal.InternalImages;
 import org.eclipse.gef.internal.ui.palette.editparts.PinnablePaletteStackEditPart;
 import org.eclipse.gef.internal.ui.palette.editparts.ToolEntryEditPart;
 import org.eclipse.gef.palette.PaletteDrawer;
@@ -115,5 +120,27 @@ public class PinnablePaletteStackEditPartTests {
 		assertFalse(stackEditPart.isExpanded());
 		assertSame(toolEntryEditPart1, stackEditPart.getActiveEntry());
 		assertSame(toolEntryEditPart1, viewer.getFocusEditPart());
+	}
+
+	@Test
+	public void testIssue1228() {
+		final ResourceManager resourceManager = viewer.getResourceManager();
+
+		assertNotNull(resourceManager.find(InternalImages.DESC_PINNED));
+		assertNotNull(resourceManager.find(InternalImages.DESC_UNPINNED));
+
+		final PaletteDrawer drawer = (PaletteDrawer) stack.getParent();
+		drawer.remove(stack);
+		viewer.getEditPartForModel(drawer).refresh();
+
+		assertNotNull(resourceManager.find(InternalImages.DESC_PINNED));
+		assertNotNull(resourceManager.find(InternalImages.DESC_UNPINNED));
+
+		final PaletteRoot root = (PaletteRoot) drawer.getParent();
+		root.remove(drawer);
+		viewer.getEditPartForModel(root).refresh();
+
+		assertNull(resourceManager.find(InternalImages.DESC_PINNED));
+		assertNull(resourceManager.find(InternalImages.DESC_UNPINNED));
 	}
 }
