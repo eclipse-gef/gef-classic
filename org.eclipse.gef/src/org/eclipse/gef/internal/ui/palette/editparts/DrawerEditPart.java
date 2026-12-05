@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2000, 2024 IBM Corporation and others.
+ * Copyright (c) 2000, 2026 IBM Corporation and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -37,16 +37,14 @@ import org.eclipse.gef.internal.InternalImages;
 import org.eclipse.gef.palette.PaletteDrawer;
 import org.eclipse.gef.palette.PaletteTemplateEntry;
 import org.eclipse.gef.ui.palette.PaletteViewerPreferences;
-import org.eclipse.gef.ui.palette.editparts.IPinnableEditPart;
 import org.eclipse.gef.ui.palette.editparts.PaletteAnimator;
-import org.eclipse.gef.ui.palette.editparts.PaletteEditPart;
 
 /**
  * EditPart for a PaletteDrawer
  *
  * @author Pratik Shah
  */
-public class DrawerEditPart extends PaletteEditPart implements IPinnableEditPart {
+public class DrawerEditPart extends PinnablePaletteEditPart {
 
 	private static final String PROPERTY_EXPANSION_STATE = "expansion"; //$NON-NLS-1$
 	private static final String PROPERTY_PINNED_STATE = "pinned"; //$NON-NLS-1$

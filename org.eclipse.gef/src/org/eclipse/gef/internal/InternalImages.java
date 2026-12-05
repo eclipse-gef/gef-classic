@@ -12,12 +12,7 @@
  *******************************************************************************/
 package org.eclipse.gef.internal;
 
-import org.eclipse.swt.graphics.Image;
-
 import org.eclipse.jface.resource.ImageDescriptor;
-import org.eclipse.jface.resource.JFaceResources;
-import org.eclipse.jface.resource.LocalResourceManager;
-import org.eclipse.jface.resource.ResourceManager;
 
 import org.eclipse.draw2d.internal.ImageUtils;
 
@@ -115,8 +110,6 @@ public class InternalImages {
 
 	public static final ImageDescriptor DESC_PALETTE;
 
-	private static ResourceManager resourceManager;
-
 	static {
 		DESC_BOLD = createDescriptor("icons/style_bold.svg"); //$NON-NLS-1$
 		DESC_ITALIC = createDescriptor("icons/style_italic.svg"); //$NON-NLS-1$
@@ -172,39 +165,5 @@ public class InternalImages {
 	 */
 	public static ImageDescriptor createDescriptor(String filename) {
 		return ImageDescriptor.createFromFile(InternalImages.class, ImageUtils.getEffectiveFileName(filename));
-	}
-
-	/**
-	 * Creates and returns a shared image for the given descriptor. This image is
-	 * disposed automatically when this bundle is stopped and must not be disposed
-	 * by the caller.
-	 *
-	 * @param descriptor The image descriptor to create an image from.
-	 * @return the created image.
-	 */
-	public static Image getImage(ImageDescriptor descriptor) {
-		return getResourceManager().create(descriptor);
-	}
-
-	/**
-	 * Disposes the underlying resource manager and all of its allocated images.
-	 * This method must be called before this bundle is stopped.
-	 */
-	public static void dispose() {
-		if (resourceManager != null) {
-			resourceManager.dispose();
-			resourceManager = null;
-		}
-	}
-
-	/**
-	 * Lazily creates and returns the resource manager used to allocate the shared
-	 * images.
-	 */
-	private static ResourceManager getResourceManager() {
-		if (resourceManager == null) {
-			resourceManager = new LocalResourceManager(JFaceResources.getResources());
-		}
-		return resourceManager;
 	}
 }

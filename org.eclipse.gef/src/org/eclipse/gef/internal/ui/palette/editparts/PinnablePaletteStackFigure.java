@@ -14,6 +14,7 @@
 package org.eclipse.gef.internal.ui.palette.editparts;
 
 import org.eclipse.swt.graphics.Color;
+import org.eclipse.swt.graphics.Image;
 
 import org.eclipse.draw2d.AbstractLayout;
 import org.eclipse.draw2d.Animation;
@@ -44,7 +45,7 @@ import org.eclipse.gef.ui.palette.PaletteViewerPreferences;
  * @author crevells
  * @since 3.4
  */
-public class PinnablePaletteStackFigure extends Figure {
+public class PinnablePaletteStackFigure extends Figure implements IPinnableFigure {
 
 	private static final Dimension EMPTY_DIMENSION = new Dimension(0, 0);
 	private static final Color ARROW_HOVER = new Color(229, 229, 219);
@@ -450,6 +451,22 @@ public class PinnablePaletteStackFigure extends Figure {
 		if (isExpanded()) {
 			pinFigure.setSelected(pinned);
 		}
+	}
+
+	/**
+	 * @see IPinnableFigure#setPinnedIcon(Image)
+	 */
+	@Override
+	public void setPinnedIcon(Image icon) {
+		pinFigure.setPinnedIcon(icon);
+	}
+
+	/**
+	 * @see IPinnableFigure#setUnpinnedIcon(Image)
+	 */
+	@Override
+	public void setUnpinnedIcon(Image icon) {
+		pinFigure.setUnpinnedIcon(icon);
 	}
 
 	public void setExpanded(boolean value) {
