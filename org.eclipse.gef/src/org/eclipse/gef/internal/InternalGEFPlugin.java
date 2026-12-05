@@ -105,7 +105,6 @@ public class InternalGEFPlugin implements BundleActivator {
 				getLog().log(Status.error(e.getMessage(), e));
 			}
 		}
-		InternalImages.dispose();
 	}
 
 	public static BundleContext getContext() {

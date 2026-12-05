@@ -13,6 +13,8 @@
 
 package org.eclipse.gef.internal.ui.palette.editparts;
 
+import org.eclipse.swt.graphics.Image;
+
 import org.eclipse.draw2d.Border;
 import org.eclipse.draw2d.ButtonModel;
 import org.eclipse.draw2d.Graphics;
@@ -21,7 +23,6 @@ import org.eclipse.draw2d.Label;
 import org.eclipse.draw2d.MarginBorder;
 import org.eclipse.draw2d.Toggle;
 
-import org.eclipse.gef.internal.InternalImages;
 import org.eclipse.gef.ui.palette.PaletteColorProvider;
 import org.eclipse.gef.ui.palette.PaletteMessages;
 
@@ -35,9 +36,11 @@ public class PinFigure extends Toggle {
 
 	private static final Border TOOLTIP_BORDER = new MarginBorder(0, 2, 1, 0);
 	private final PaletteColorProvider colorProvider;
+	private Image pinnedIcon;
+	private Image unpinnedIcon;
 
 	public PinFigure(PaletteColorProvider colorProvider) {
-		super(new ImageFigure(InternalImages.getImage(InternalImages.DESC_UNPINNED)));
+		super(new ImageFigure());
 		this.colorProvider = colorProvider;
 		setRolloverEnabled(true);
 		setRequestFocusEnabled(false);
@@ -49,10 +52,10 @@ public class PinFigure extends Toggle {
 		addChangeListener(e -> {
 			if (e.getPropertyName().equals(ButtonModel.SELECTED_PROPERTY)) {
 				if (isSelected()) {
-					getImageFigure().setImage(InternalImages.getImage(InternalImages.DESC_PINNED));
+					getImageFigure().setImage(pinnedIcon);
 					getToolTip().setText(PaletteMessages.TOOLTIP_UNPIN_FIGURE);
 				} else {
-					((ImageFigure) (getChildren().get(0))).setImage(InternalImages.getImage(InternalImages.DESC_UNPINNED));
+					getImageFigure().setImage(unpinnedIcon);
 					getToolTip().setText(PaletteMessages.TOOLTIP_PIN_FIGURE);
 				}
 			}
@@ -77,5 +80,29 @@ public class PinFigure extends Toggle {
 
 	private ImageFigure getImageFigure() {
 		return (ImageFigure) (getChildren().get(0));
+	}
+
+	/**
+	 * Sets the icon shown when this figure is "pinned.
+	 *
+	 * @param pinnedIcon The icon to draw.
+	 */
+	public void setPinnedIcon(Image pinnedIcon) {
+		this.pinnedIcon = pinnedIcon;
+		if (isSelected()) {
+			getImageFigure().setImage(pinnedIcon);
+		}
+	}
+
+	/**
+	 * Sets the icon shown when this figure is "unpinned".
+	 *
+	 * @param unpinnedIcon The icon to draw.
+	 */
+	public void setUnpinnedIcon(Image unpinnedIcon) {
+		this.unpinnedIcon = unpinnedIcon;
+		if (!isSelected()) {
+			getImageFigure().setImage(unpinnedIcon);
+		}
 	}
 }

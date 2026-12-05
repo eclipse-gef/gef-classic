@@ -33,7 +33,6 @@ import org.osgi.framework.BundleContext;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.framework.ServiceRegistration;
 
-@SuppressWarnings("restriction")
 public class ColorProviderServiceTest {
 
 	private BundleContext context;
