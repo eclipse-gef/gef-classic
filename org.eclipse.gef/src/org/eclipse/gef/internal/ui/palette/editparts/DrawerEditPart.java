@@ -208,6 +208,7 @@ public class DrawerEditPart extends PinnablePaletteEditPart {
 				? getColorProvider().getListBackground()
 				: null;
 		getFigure().getScrollpane().setBackgroundColor(background);
+		getFigure().getScrollpane().getContents().setBackgroundColor(getColorProvider().getDrawerEditPartBackground());
 	}
 
 	/**

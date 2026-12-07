@@ -31,18 +31,18 @@ public class SliderPaletteEditPart extends PaletteEditPart {
 	public IFigure createFigure() {
 		Figure figure = new Figure();
 		figure.setOpaque(true);
-		figure.setForegroundColor(getColorProvider().getListForeground());
-		figure.setBackgroundColor(getColorProvider().getSliderPaletteEditPartBackground());
 		return figure;
 	}
 
 	/**
-	 * This method overrides super's functionality to do nothing.
+	 * Only applies the colors, the super implementation doesn't apply to the root.
 	 *
 	 * @see PaletteEditPart#refreshVisuals()
 	 */
 	@Override
 	protected void refreshVisuals() {
+		getFigure().setForegroundColor(getColorProvider().getListForeground());
+		getFigure().setBackgroundColor(getColorProvider().getSliderPaletteEditPartBackground());
 	}
 
 	/**

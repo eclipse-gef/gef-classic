@@ -12,6 +12,8 @@
  *******************************************************************************/
 package org.eclipse.gef.internal.ui.palette.editparts;
 
+import org.eclipse.swt.graphics.Color;
+
 import org.eclipse.draw2d.Border;
 import org.eclipse.draw2d.Figure;
 import org.eclipse.draw2d.IFigure;
@@ -44,8 +46,11 @@ public class GroupEditPart extends PaletteEditPart {
 	public IFigure createFigure() {
 		Figure figure = new Figure();
 		figure.setOpaque(true);
-		figure.setBackgroundColor(getColorProvider().getGroupEditPartBackground());
 		return figure;
+	}
+
+	Color getBackgroundColor() {
+		return getColorProvider().getGroupEditPartBackground();
 	}
 
 	/**
@@ -53,6 +58,7 @@ public class GroupEditPart extends PaletteEditPart {
 	 */
 	@Override
 	protected void refreshVisuals() {
+		getFigure().setBackgroundColor(getBackgroundColor());
 		int layout = getLayoutSetting();
 		if (cachedLayout == layout) {
 			return;
