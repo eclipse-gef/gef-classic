@@ -36,11 +36,15 @@ import org.eclipse.swt.widgets.Shell;
 import org.eclipse.draw2d.ColorConstants;
 import org.eclipse.draw2d.SWTGraphics;
 import org.eclipse.draw2d.ScaledGraphics;
+import org.eclipse.draw2d.geometry.PrecisionRectangle;
+import org.eclipse.draw2d.geometry.Rectangle;
 import org.eclipse.draw2d.internal.InternalDraw2dUtils;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class AdvancedGraphicsTests extends BaseTestCase {
 
@@ -470,19 +474,57 @@ public class AdvancedGraphicsTests extends BaseTestCase {
 		scaled.dispose();
 	}
 
-	@Test
-	public void testSharedClipping() {
-		// sharedClipping = true, currentState != appliedState
+	/**
+	 * Make sure the applied clipping fully encloses the shape, even when working
+	 * with sub-pixel coordinates.
+	 *
+	 * @see <a href="https://github.com/eclipse-gef/gef-classic/issues/1233">Issue
+	 *      1233</a>
+	 */
+	@ParameterizedTest()
+	@ValueSource(floats = { 1.0f, 1.25f, 1.33f, 1.5f, 1.66f, 1.75f, 2.0f })
+	public void testClippingWithFractionalOffset(float scale) {
+		// Windows and MacOS round the rectangle returned by getClipping() differently
+		// than Draw2D, hence why the expected and actual rectangle differ.
+		assumeTrue("gtk".equals(SWT.getPlatform())); //$NON-NLS-1$
+		g.setAntialias(SWT.ON);
+		g.setLineWidth(1);
+		g.scale(scale, scale);
+
+		Rectangle r = new PrecisionRectangle(103, 103, 50, 50);
+
+		g.translate(r.x, r.y);
+		g.setClip(r);
+
 		g.pushState();
+
 		assertNotSame(g.getAppliedClipping(), g.getCurrentClipping());
-		// currentState == appliedState due to call to checkGC()
-		g.scale(2.0);
+		g.translate(0.5f, 0.5f);
+		r.expand(0.5, 0.5);
+		assertNotSame(g.getAppliedClipping(), g.getCurrentClipping());
+
+		g.fillRectangle(r);
+		assertTrue(new Rectangle(g.getActualClipping()).contains(r),
+				new Rectangle(r).toString() + "=/=" + g.getActualClipping().toString()); //$NON-NLS-1$
 		assertSame(g.getAppliedClipping(), g.getCurrentClipping());
+		g.drawRectangle(r);
+		assertTrue(new Rectangle(g.getActualClipping()).contains(r),
+				new Rectangle(r).toString() + "=/=" + g.getActualClipping().toString()); //$NON-NLS-1$
+		assertSame(g.getAppliedClipping(), g.getCurrentClipping());
+
+		g.popState();
 	}
 
 	private static class SWTGraphicsTest extends SWTGraphics {
+		private final GC gc;
+
 		public SWTGraphicsTest(GC gc) {
 			super(gc);
+			this.gc = gc;
+		}
+
+		public Rectangle getActualClipping() {
+			return new Rectangle(gc.getClipping());
 		}
 
 		public Clipping getAppliedClipping() {
