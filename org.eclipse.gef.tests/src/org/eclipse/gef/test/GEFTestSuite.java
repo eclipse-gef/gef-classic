@@ -32,6 +32,7 @@ import org.junit.platform.suite.api.Suite;
 	GraphicalViewerTest.class,
 	PaletteColorProviderTest.class,
 	ColorProviderServiceTest.class,
+	ViewerThemeChangeTest.class,
 	SWTBotTestSuite.class,
 	DirectEditManagerTest.class,
 	HandleLocatorTests.class,

@@ -50,6 +50,7 @@ import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.framework.ServiceReference;
+import org.osgi.framework.ServiceRegistration;
 import org.osgi.framework.Version;
 
 public class InternalGEFPlugin implements BundleActivator {
@@ -64,6 +65,7 @@ public class InternalGEFPlugin implements BundleActivator {
 	private final ReentrantLock lock = new ReentrantLock();
 	private IPersistentPreferenceStore preferenceStore;
 	private ColorProviderService colorProviderService;
+	private ServiceRegistration<?> themeEventHandler;
 
 	private static Constructor<?> UI_SCOPED_PREFERENCE_STORE_CONSTRUCTOR = getConstructor(
 			"org.eclipse.ui.preferences.ScopedPreferenceStore", IScopeContext.class, String.class); //$NON-NLS-1$
@@ -85,10 +87,19 @@ public class InternalGEFPlugin implements BundleActivator {
 		Logger.setContext(new LoggerContext());
 		colorProviderService = new ColorProviderService(bc);
 		colorProviderService.open();
+		try {
+			themeEventHandler = ThemeEventHandler.register(bc);
+		} catch (NoClassDefFoundError e) {
+			// without OSGi events, viewers don't follow theme changes
+		}
 	}
 
 	@Override
 	public void stop(BundleContext bc) throws Exception {
+		if (themeEventHandler != null) {
+			themeEventHandler.unregister();
+			themeEventHandler = null;
+		}
 		if (colorProviderService != null) {
 			colorProviderService.close();
 			colorProviderService = null;
