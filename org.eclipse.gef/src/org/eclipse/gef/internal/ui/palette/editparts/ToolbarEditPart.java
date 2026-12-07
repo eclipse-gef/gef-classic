@@ -13,6 +13,8 @@
 
 package org.eclipse.gef.internal.ui.palette.editparts;
 
+import org.eclipse.swt.graphics.Color;
+
 import org.eclipse.draw2d.Figure;
 import org.eclipse.draw2d.Graphics;
 import org.eclipse.draw2d.IFigure;
@@ -58,10 +60,14 @@ public class ToolbarEditPart extends GroupEditPart {
 
 		};
 		figure.setOpaque(true);
-		figure.setBackgroundColor(getColorProvider().getToolbarEditPartBackground());
 		figure.setBorder(new MarginBorder(2, 1, 1, 1));
 
 		return figure;
+	}
+
+	@Override
+	Color getBackgroundColor() {
+		return getColorProvider().getToolbarEditPartBackground();
 	}
 
 	@Override

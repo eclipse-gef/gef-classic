@@ -82,6 +82,7 @@ public class ThemingView extends ViewPart {
 
 	private final DefaultEditDomain editDomain = new DefaultEditDomain(null);
 	private final ScalableFreeformRootEditPart rootEditPart = new ScalableFreeformRootEditPart();
+	// edits in the Colors and Fonts preferences don't change the theme, so the viewer doesn't refresh
 	private final IPropertyChangeListener themeListener = event -> refreshTables();
 	private GraphicalViewer viewer;
 	private Font headerFont;
