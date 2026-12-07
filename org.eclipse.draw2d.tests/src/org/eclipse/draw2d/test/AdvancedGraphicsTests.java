@@ -36,11 +36,15 @@ import org.eclipse.swt.widgets.Shell;
 import org.eclipse.draw2d.ColorConstants;
 import org.eclipse.draw2d.SWTGraphics;
 import org.eclipse.draw2d.ScaledGraphics;
+import org.eclipse.draw2d.geometry.PrecisionRectangle;
+import org.eclipse.draw2d.geometry.Rectangle;
 import org.eclipse.draw2d.internal.InternalDraw2dUtils;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class AdvancedGraphicsTests extends BaseTestCase {
 
@@ -470,19 +474,45 @@ public class AdvancedGraphicsTests extends BaseTestCase {
 		scaled.dispose();
 	}
 
-	@Test
-	public void testSharedClipping() {
-		// sharedClipping = true, currentState != appliedState
+	@ParameterizedTest()
+	@ValueSource(floats = { 1.0f, 1.25f, 1.33f, 1.5f, 1.66f, 1.75f, 2.0f })
+	public void testIssue1233(float scale) {
+		g.setAntialias(SWT.ON);
+		g.setLineWidth(1);
+		g.scale(scale, scale);
+
+		Rectangle r = new PrecisionRectangle(100, 100, 50, 50);
+
+		g.translate(r.x, r.y);
+		g.setClip(r);
+
 		g.pushState();
+
 		assertNotSame(g.getAppliedClipping(), g.getCurrentClipping());
-		// currentState == appliedState due to call to checkGC()
-		g.scale(2.0);
+		g.translate(0.5f, 0.5f);
+		r.expand(0.5, 0.5);
+		assertNotSame(g.getAppliedClipping(), g.getCurrentClipping());
+
+		g.fillRectangle(r);
+		assertTrue(new Rectangle(g.getActualClipping()).contains(r), g.getActualClipping().toString());
 		assertSame(g.getAppliedClipping(), g.getCurrentClipping());
+		g.drawRectangle(r);
+		assertTrue(new Rectangle(g.getActualClipping()).contains(r), g.getActualClipping().toString());
+		assertSame(g.getAppliedClipping(), g.getCurrentClipping());
+
+		g.popState();
 	}
 
 	private static class SWTGraphicsTest extends SWTGraphics {
+		private final GC gc;
+
 		public SWTGraphicsTest(GC gc) {
 			super(gc);
+			this.gc = gc;
+		}
+
+		public Rectangle getActualClipping() {
+			return new Rectangle(gc.getClipping());
 		}
 
 		public Clipping getAppliedClipping() {
