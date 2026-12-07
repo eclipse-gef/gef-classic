@@ -13,6 +13,8 @@
 
 package org.eclipse.draw2d.test;
 
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -33,6 +35,7 @@ import org.eclipse.swt.widgets.Shell;
 
 import org.eclipse.draw2d.ColorConstants;
 import org.eclipse.draw2d.SWTGraphics;
+import org.eclipse.draw2d.internal.InternalDraw2dUtils;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -72,6 +75,9 @@ public class AdvancedGraphicsTests extends BaseTestCase {
 
 	private void displayImage() {
 		final Shell shell = new Shell(SWT.DIALOG_TRIM);
+		// The tests are unable to handle fractional scaling and should be disabled if
+		// not at 100% zoom. TODO Simplify to shell.getZoom() == 100 if at SWT 1.333
+		assumeTrue(InternalDraw2dUtils.calculateScale(shell) == 1.0f, "Must be executed at 100% monitor zoom"); //$NON-NLS-1$
 		shell.addPaintListener(e -> e.gc.drawImage(image, 0, 0));
 		shell.setBounds(100, 100, 800, 600);
 		shell.open();
