@@ -12,6 +12,7 @@
  *******************************************************************************/
 package org.eclipse.gef.ui.parts;
 
+import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -56,6 +57,7 @@ import org.eclipse.gef.RootEditPart;
 import org.eclipse.gef.editparts.LayerManager;
 import org.eclipse.gef.editparts.ScalableRootEditPart;
 import org.eclipse.gef.internal.InternalGEFPlugin;
+import org.eclipse.gef.internal.ThemeService;
 
 /**
  * An EditPartViewer implementation based on {@link org.eclipse.draw2d.IFigure
@@ -73,6 +75,12 @@ public class GraphicalViewerImpl extends AbstractEditPartViewer implements Graph
 	/**
 	 * Constructs a GraphicalViewerImpl with the default root editpart.
 	 */
+	private final PropertyChangeListener themeListener = event -> {
+		if (ThemeService.THEME_PROPERTY.equals(event.getPropertyName())) {
+			refreshAfterThemeChange();
+		}
+	};
+
 	public GraphicalViewerImpl() {
 		createDefaultRoot();
 		setProperty(MouseWheelHandler.KeyGenerator.getKey(SWT.NONE), MouseWheelDelegateHandler.SINGLETON);
@@ -292,6 +300,8 @@ public class GraphicalViewerImpl extends AbstractEditPartViewer implements Graph
 	protected void hookControl() {
 		super.hookControl();
 		getLightweightSystem().setControl((Canvas) getControl());
+		addPropertyChangeListener(themeListener);
+		ThemeService.register(this);
 		getControl().addFocusListener(lFocus = new FocusListener() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -468,12 +478,33 @@ public class GraphicalViewerImpl extends AbstractEditPartViewer implements Graph
 		getEventDispatcher().setRouteEventsToEditor(value);
 	}
 
+	// edit parts and figures may keep colors of the previous theme
+	private void refreshAfterThemeChange() {
+		if (getRootEditPart() != null) {
+			refreshTree(getRootEditPart());
+		}
+		if (getControl() != null && !getControl().isDisposed()) {
+			getControl().redraw();
+		}
+	}
+
+	private static void refreshTree(EditPart part) {
+		part.refresh();
+		part.getChildren().forEach(GraphicalViewerImpl::refreshTree);
+		// refresh() only syncs the connection lists, and each connection has one source
+		if (part instanceof GraphicalEditPart graphicalPart) {
+			graphicalPart.getSourceConnections().forEach(GraphicalViewerImpl::refreshTree);
+		}
+	}
+
 	/**
 	 * @see org.eclipse.gef.ui.parts.AbstractEditPartViewer#unhookControl()
 	 */
 	@Override
 	protected void unhookControl() {
 		super.unhookControl();
+		ThemeService.unregister(this);
+		removePropertyChangeListener(themeListener);
 		if (lFocus != null) {
 			getControl().removeFocusListener(lFocus);
 			lFocus = null;

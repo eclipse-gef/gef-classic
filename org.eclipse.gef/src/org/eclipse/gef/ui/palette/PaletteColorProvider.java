@@ -19,7 +19,7 @@ import java.util.Map;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.widgets.Display;
 
-import org.eclipse.draw2d.ColorConstants;
+import org.eclipse.draw2d.ColorProvider;
 import org.eclipse.draw2d.FigureUtilities;
 
 import org.eclipse.gef.GEFColorProvider;
@@ -39,9 +39,10 @@ import org.eclipse.gef.internal.ui.palette.editparts.PinFigure;
 public class PaletteColorProvider extends GEFColorProvider {
 	private static final Color HOVER_COLOR_HICONTRAST = new Color(0, 128, 0);
 	private static final Color SELECTED_COLOR_HICONTRAST = new Color(128, 0, 128);
-	private final Map<Double, Color> mixedButtonDarker = new HashMap<>();
-	private final Map<Double, Color> mixedListBackground = new HashMap<>();
-	private Color hotspotColor;
+	private final Map<Mix, Color> mixedColors = new HashMap<>();
+
+	private record Mix(Color first, Color second, double weight) {
+	}
 
 	public static final PaletteColorProvider INSTANCE = new PaletteColorProvider();
 
@@ -60,7 +61,7 @@ public class PaletteColorProvider extends GEFColorProvider {
 		if (display.getHighContrast()) {
 			return SELECTED_COLOR_HICONTRAST;
 		}
-		return ColorConstants.listSelectedBackgroundColor;
+		return systemColors().getListSelectedBackgroundColor();
 	}
 
 	@Override
@@ -72,32 +73,32 @@ public class PaletteColorProvider extends GEFColorProvider {
 		if (display.getHighContrast()) {
 			return HOVER_COLOR_HICONTRAST;
 		}
-		return ColorConstants.listHoverBackgroundColor;
+		return systemColors().getListHoverBackgroundColor();
 	}
 
 	@Override
 	public Color getButton() {
-		return ColorConstants.button;
+		return systemColors().getButton();
 	}
 
 	@Override
 	public Color getButtonDarker() {
-		return ColorConstants.buttonDarker;
+		return systemColors().getButtonDarker();
 	}
 
 	@Override
 	public Color getButtonDarkest() {
-		return ColorConstants.buttonDarkest;
+		return systemColors().getButtonDarkest();
 	}
 
 	@Override
 	public Color getListBackground() {
-		return ColorConstants.listBackground;
+		return systemColors().getListBackground();
 	}
 
 	@Override
 	public Color getListForeground() {
-		return ColorConstants.listForeground;
+		return systemColors().getListForeground();
 	}
 
 	@Override
@@ -153,8 +154,7 @@ public class PaletteColorProvider extends GEFColorProvider {
 		if (weight < 0 || weight > 1) {
 			throw new IllegalArgumentException("The weight %f must be within [0, 1]".formatted(weight)); //$NON-NLS-1$
 		}
-		return mixedButtonDarker.computeIfAbsent(weight,
-				ignore -> FigureUtilities.mixColors(getButton(), getButtonDarker(), weight));
+		return mix(getButton(), getButtonDarker(), weight);
 	}
 
 	/**
@@ -173,8 +173,7 @@ public class PaletteColorProvider extends GEFColorProvider {
 		if (weight < 0 || weight > 1) {
 			throw new IllegalArgumentException("The weight %f must be within [0, 1]".formatted(weight)); //$NON-NLS-1$
 		}
-		return mixedListBackground.computeIfAbsent(weight,
-				ignore -> FigureUtilities.mixColors(getButton(), getListBackground(), weight));
+		return mix(getButton(), getListBackground(), weight);
 	}
 
 	/**
@@ -182,9 +181,15 @@ public class PaletteColorProvider extends GEFColorProvider {
 	 * the button.
 	 */
 	public final Color getHotspotColor() {
-		if (hotspotColor == null) {
-			hotspotColor = FigureUtilities.mixColors(getListBackground(), getButtonDarker(), 0.60);
-		}
-		return hotspotColor;
+		return mix(getListBackground(), getButtonDarker(), 0.60);
+	}
+
+	private Color mix(Color first, Color second, double weight) {
+		return mixedColors.computeIfAbsent(new Mix(first, second, weight),
+				key -> FigureUtilities.mixColors(first, second, weight));
+	}
+
+	private static ColorProvider systemColors() {
+		return ColorProvider.SystemColorFactory.getColorProvider();
 	}
 }

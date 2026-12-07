@@ -17,6 +17,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.eclipse.swt.graphics.Color;
+
+import org.eclipse.draw2d.BasicColorProvider;
+import org.eclipse.draw2d.ColorProvider;
+import org.eclipse.draw2d.ColorProvider.SystemColorFactory;
+
 import org.eclipse.gef.ui.palette.PaletteColorProvider;
 
 import org.junit.jupiter.api.Test;
@@ -58,5 +64,24 @@ public class PaletteColorProviderTest {
 		assertEquals(provider.getButtonDarker(1.0), provider.getButton());
 		// Colors are reused
 		assertSame(provider.getButtonDarker(0.5), provider.getButtonDarker(0.5));
+	}
+
+	@Test
+	public void testFollowsSystemColorProvider() {
+		ColorProvider original = SystemColorFactory.getColorProvider();
+		Color color = new Color(1, 2, 3);
+		provider.getListBackground(0.0);
+		SystemColorFactory.setColorProvider(new BasicColorProvider() {
+			@Override
+			public Color getListBackground() {
+				return color;
+			}
+		});
+		try {
+			assertEquals(color, provider.getListBackground());
+			assertEquals(color, provider.getListBackground(0.0));
+		} finally {
+			SystemColorFactory.setColorProvider(original);
+		}
 	}
 }

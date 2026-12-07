@@ -73,7 +73,6 @@ import org.eclipse.ui.XMLMemento;
 import org.eclipse.draw2d.Border;
 import org.eclipse.draw2d.Button;
 import org.eclipse.draw2d.ButtonBorder;
-import org.eclipse.draw2d.ColorConstants;
 import org.eclipse.draw2d.Cursors;
 import org.eclipse.draw2d.FocusEvent;
 import org.eclipse.draw2d.FocusListener;
@@ -1134,7 +1133,6 @@ public class FlyoutPaletteComposite extends Composite {
 			Label tooltip = new Label(getText());
 			tooltip.setBorder(TOOL_TIP_BORDER);
 			setToolTip(tooltip);
-			setForegroundColor(ColorConstants.listForeground);
 		}
 
 		@Override
@@ -1171,6 +1169,7 @@ public class FlyoutPaletteComposite extends Composite {
 			graphics.popState();
 
 			// paint the text and icon
+			graphics.setForegroundColor(getColorProvider().getListForeground());
 			super.paintFigure(graphics);
 
 			// paint the focus rectangle around the text
@@ -1290,8 +1289,6 @@ public class FlyoutPaletteComposite extends Composite {
 
 				triangle = new Triangle();
 				triangle.setOutline(true);
-				triangle.setBackgroundColor(getColorProvider().getListBackground());
-				triangle.setForegroundColor(getColorProvider().getButtonDarkest());
 				setContents(triangle);
 			}
 
@@ -1299,6 +1296,14 @@ public class FlyoutPaletteComposite extends Composite {
 				if (triangle != null) {
 					triangle.setDirection(direction);
 				}
+			}
+
+			@Override
+			protected void paintChildren(Graphics graphics) {
+				// inherited by the triangle, so they follow theme changes
+				graphics.setBackgroundColor(getColorProvider().getListBackground());
+				graphics.setForegroundColor(getColorProvider().getButtonDarkest());
+				super.paintChildren(graphics);
 			}
 
 			@Override
