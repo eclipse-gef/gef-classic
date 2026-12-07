@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2004, 2025 IBM Corporation and others.
+ * Copyright (c) 2004, 2026 IBM Corporation and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -33,6 +33,7 @@ import org.eclipse.swt.widgets.Shell;
 
 import org.eclipse.draw2d.ColorConstants;
 import org.eclipse.draw2d.SWTGraphics;
+import org.eclipse.draw2d.geometry.Rectangle;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -446,9 +447,34 @@ public class AdvancedGraphicsTests extends BaseTestCase {
 		assertSame(g.getAppliedClipping(), g.getCurrentClipping());
 	}
 
+	@Test
+	public void testIssue1233() {
+		Rectangle r = new Rectangle(0, 0, 20, 20);
+		g.clipRect(r);
+
+		g.pushState();
+
+		g.translate(1f, 0);
+		r.translate(-1f, 0);
+		assertEquals(r, new Rectangle(g.getActualClipping()));
+
+		g.translate(1f, 0);
+		r.translate(-1f, 0);
+		assertEquals(r, new Rectangle(g.getActualClipping()));
+
+		g.popState();
+	}
+
 	private static class SWTGraphicsTest extends SWTGraphics {
+		private final GC gc;
+
 		public SWTGraphicsTest(GC gc) {
 			super(gc);
+			this.gc = gc;
+		}
+
+		public Rectangle getActualClipping() {
+			return new Rectangle(gc.getClipping());
 		}
 
 		public Clipping getAppliedClipping() {
