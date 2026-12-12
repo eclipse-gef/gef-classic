@@ -1,0 +1,12 @@
+name: License Check
+
+on:
+  pull_request:
+    paths:
+      - '**.target'
+
+jobs:
+  check-dash-licenses:
+    uses: eclipse-dash/dash-licenses/.github/workflows/mavenLicenseCheck.yml@90ebdf14dff066293b65b9d3ca99c8fb90d5222b # 1.1.0
+    with:
+      projectId: tools.gef
