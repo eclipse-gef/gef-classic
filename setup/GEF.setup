@@ -194,6 +194,8 @@
       <repositoryList>
         <repository
             url="https://download.eclipse.org/tools/gef/classic/release/latest/"/>
+        <repository
+            url="https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/${eclipse.target.platform.latest.released}"/>
       </repositoryList>
     </targlet>
   </setupTask>
@@ -317,5 +319,5 @@
   <logicalProjectContainer
       xsi:type="setup:ProjectCatalog"
       href="index:/org.eclipse.setup#//@projectCatalogs[name='org.eclipse']"/>
-  <description>Graphical Ediing Framework Classic</description>
+  <description>Graphical Editing Framework Classic</description>
 </setup:Project>
