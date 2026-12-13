@@ -89,6 +89,8 @@
                     -version-iu
                     org.eclipse.gef.sdk.feature.group
                     -iu-filter-pattern org.eclipse.(gef|draw2d|zest).*
+                    -excluded-categories-pattern
+                    .*\.(Default)
                     -commit
                     https://github.com/eclipse-gef/gef-classic/commit/${commit.id}
                     -target-url
