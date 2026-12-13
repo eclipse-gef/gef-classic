@@ -45,6 +45,25 @@
    <bundle id="org.eclipse.zest.examples.layouts.source">
       <category name="zest"/>
    </bundle>
+   <bundle id="org.apache.batik.anim"/>
+   <bundle id="org.apache.batik.awt.util"/>
+   <bundle id="org.apache.batik.bridge"/>
+   <bundle id="org.apache.batik.codec"/>
+   <bundle id="org.apache.batik.constants"/>
+   <bundle id="org.apache.batik.css"/>
+   <bundle id="org.apache.batik.dom"/>
+   <bundle id="org.apache.batik.dom.svg"/>
+   <bundle id="org.apache.batik.ext"/>
+   <bundle id="org.apache.batik.gvt"/>
+   <bundle id="org.apache.batik.i18n"/>
+   <bundle id="org.apache.batik.parser"/>
+   <bundle id="org.apache.batik.script"/>
+   <bundle id="org.apache.batik.svggen"/>
+   <bundle id="org.apache.batik.transcoder"/>
+   <bundle id="org.apache.batik.util"/>
+   <bundle id="org.apache.batik.xml"/>
+   <bundle id="org.apache.xmlgraphics"/>
+   <bundle id="org.apache.commons.commons-logging"/>
    <category-def name="GEF" label="GEF (Graphical Editing Framework) Classic">
       <description>
          Draw2d, GEF (MVC), and Zest runtime, SDK, examples, and sources
