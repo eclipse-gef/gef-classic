@@ -31,8 +31,8 @@ jobs:
            gh api "$artifacts_url" -q '.artifacts[] | [.name, .archive_download_url] | @tsv' | while read artifact
            do
              IFS=$'\t' read name url <<< "$artifact"
-             gh api $url > "$name.zip"
-             unzip -d "$name" "$name.zip"
+             gh api "$url" > "$name.zip"
+             unzip -o -d "$name" "$name.zip" </dev/null
            done
 
       - name: Publish Unit Test Results
