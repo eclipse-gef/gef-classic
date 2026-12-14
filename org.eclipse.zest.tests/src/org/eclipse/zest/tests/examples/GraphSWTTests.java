@@ -44,6 +44,7 @@ import org.eclipse.swtbot.swt.finder.widgets.SWTBotShell;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotText;
 import org.eclipse.zest.core.widgets.Graph;
 import org.eclipse.zest.core.widgets.HideNodeHelper;
+import org.eclipse.zest.core.widgets.LayoutFilter;
 import org.eclipse.zest.core.widgets.internal.GraphLabel;
 import org.eclipse.zest.core.widgets.internal.NodeSearchDialog;
 import org.eclipse.zest.examples.swt.AnimationSnippet;
@@ -68,7 +69,6 @@ import org.eclipse.zest.examples.swt.NestedGraphSnippet;
 import org.eclipse.zest.examples.swt.NestedGraphSnippet2;
 import org.eclipse.zest.examples.swt.PaintSnippet;
 import org.eclipse.zest.examples.swt.ZoomSnippet;
-import org.eclipse.zest.layouts.Filter;
 import org.eclipse.zest.layouts.interfaces.ConnectionLayout;
 import org.eclipse.zest.tests.utils.SWTBotGraphConnection;
 import org.eclipse.zest.tests.utils.SWTBotGraphContainer;
@@ -364,7 +364,7 @@ public class GraphSWTTests extends AbstractGraphTest {
 	}
 
 	/**
-	 * Tests whether connections are hidden when the {@link Filter} is used.
+	 * Tests whether connections are hidden when the {@link LayoutFilter} is used.
 	 */
 	@Test
 	@Snippet(type = GraphSnippet8.class, field = "graph")

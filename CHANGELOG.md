@@ -15,7 +15,8 @@
 
 ## Zest
 
-# GEF Classic 3.29.0
+- Removal of Zest 1.x API. Most noticeably, the LayoutAlgorithm.Zest1 interface
+  and all of its implementations.
 
 # GEF Classic 3.30.0
 

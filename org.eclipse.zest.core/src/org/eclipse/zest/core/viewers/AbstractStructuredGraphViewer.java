@@ -39,7 +39,6 @@ import org.eclipse.zest.core.widgets.GraphNode;
 import org.eclipse.zest.core.widgets.IContainer;
 import org.eclipse.zest.core.widgets.ZestStyles;
 import org.eclipse.zest.layouts.LayoutAlgorithm;
-import org.eclipse.zest.layouts.LayoutRelationship;
 
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.geometry.Point;
@@ -701,15 +700,10 @@ public abstract class AbstractStructuredGraphViewer extends AbstractZoomableView
 	 *
 	 * @param connection
 	 */
-	@SuppressWarnings("deprecation")
 	public void removeRelationship(Object connection) {
 		GraphConnection relationship = connectionsMap.get(connection);
 
 		if (relationship != null) {
-			// remove the relationship from the layout algorithm
-			if (getLayoutAlgorithm() instanceof LayoutAlgorithm.Zest1 zest1) {
-				zest1.removeRelationship(relationship.getLayoutRelationship());
-			}
 			// remove the relationship from the model
 			relationship.dispose();
 		}
@@ -734,23 +728,10 @@ public abstract class AbstractStructuredGraphViewer extends AbstractZoomableView
 	 *
 	 * @param element The node element to remove.
 	 */
-	@SuppressWarnings("deprecation")
 	public void removeNode(Object element) {
 		GraphNode node = nodesMap.get(element);
 
 		if (node != null) {
-			// remove the node from the layout algorithm and all the connections
-			if (getLayoutAlgorithm() instanceof LayoutAlgorithm.Zest1 zest1) {
-				zest1.removeEntity(node.getLayoutEntity());
-				List<LayoutRelationship> relationships = new ArrayList<>();
-				for (GraphConnection connection : node.getSourceConnections()) {
-					relationships.add(connection.getLayoutRelationship());
-				}
-				for (GraphConnection connection : node.getTargetConnections()) {
-					relationships.add(connection.getLayoutRelationship());
-				}
-				zest1.removeRelationships(relationships);
-			}
 			// remove the node and it's connections from the model
 			node.dispose();
 		}

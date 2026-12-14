@@ -1,7 +1,189 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <component id="org.eclipse.zest.layouts" version="2">
+    <resource path="META-INF/MANIFEST.MF">
+        <filter comment="Removal of deprecated Zest 1.x API" id="923795461">
+            <message_arguments>
+                <message_argument value="2.1.0"/>
+                <message_argument value="2.0.800"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.Filter">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.Filter"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.InvalidLayoutConfiguration">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.InvalidLayoutConfiguration"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.LayoutBendPoint">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.LayoutBendPoint"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.LayoutEntity">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.LayoutEntity"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.LayoutGraph">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.LayoutGraph"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.LayoutItem">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.LayoutItem"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.LayoutIterationEvent">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.LayoutIterationEvent"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.LayoutRelationship">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.LayoutRelationship"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.NestedLayoutEntity">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.NestedLayoutEntity"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.Stoppable">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.Stoppable"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.algorithms.ContinuousLayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.ContinuousLayoutAlgorithm"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.algorithms.HorizontalLayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.HorizontalLayoutAlgorithm"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.algorithms.HorizontalShift">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.HorizontalShift"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.algorithms.HorizontalTreeLayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.HorizontalTreeLayoutAlgorithm"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.algorithms.VerticalLayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.VerticalLayoutAlgorithm"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.algorithms.internal.CycleChecker">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.internal.CycleChecker"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.algorithms.internal.DynamicScreen">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.internal.DynamicScreen"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.dataStructures.BendPoint">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.dataStructures.BendPoint"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.dataStructures.InternalNode">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.dataStructures.InternalNode"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="META-INF/MANIFEST.MF" type="org.eclipse.zest.layouts.dataStructures.InternalRelationship">
+        <filter comment="Removal of deprecated Zest 1.x API" id="305324134">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.dataStructures.InternalRelationship"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="src/org/eclipse/zest/layouts/LayoutAlgorithm.java" type="org.eclipse.zest.layouts.LayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="405995624">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.LayoutAlgorithm.Zest1"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
     <resource path="src/org/eclipse/zest/layouts/algorithms/AbstractLayoutAlgorithm.java" type="org.eclipse.zest.layouts.algorithms.AbstractLayoutAlgorithm">
-        <filter id="576725006">
+        <filter comment="Removal of deprecated Zest 1.x API" id="338886760">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.AbstractLayoutAlgorithm.Zest1"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+        <filter comment="AbstractLayoutAlgorithm is the default implementation for the LayoutAlgorithm" id="576725006">
             <message_arguments>
                 <message_argument value="LayoutAlgorithm"/>
                 <message_argument value="AbstractLayoutAlgorithm"/>
@@ -9,10 +191,56 @@
         </filter>
     </resource>
     <resource path="src/org/eclipse/zest/layouts/algorithms/CompositeLayoutAlgorithm.java" type="org.eclipse.zest.layouts.algorithms.CompositeLayoutAlgorithm">
-        <filter id="576725006">
+        <filter comment="Removal of deprecated Zest 1.x API" id="338886760">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.CompositeLayoutAlgorithm.Zest1"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+        <filter comment="CompositeLayoutAlgorithm doesn't have its own context and shouldn't implement AbstractLayoutAlgorithm" id="576725006">
             <message_arguments>
                 <message_argument value="LayoutAlgorithm"/>
                 <message_argument value="CompositeLayoutAlgorithm"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="src/org/eclipse/zest/layouts/algorithms/DirectedGraphLayoutAlgorithm.java" type="org.eclipse.zest.layouts.algorithms.DirectedGraphLayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="338886760">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.DirectedGraphLayoutAlgorithm.Zest1"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="src/org/eclipse/zest/layouts/algorithms/GridLayoutAlgorithm.java" type="org.eclipse.zest.layouts.algorithms.GridLayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="338886760">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.GridLayoutAlgorithm.Zest1"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="src/org/eclipse/zest/layouts/algorithms/RadialLayoutAlgorithm.java" type="org.eclipse.zest.layouts.algorithms.RadialLayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="338886760">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.RadialLayoutAlgorithm.Zest1"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="src/org/eclipse/zest/layouts/algorithms/SpringLayoutAlgorithm.java" type="org.eclipse.zest.layouts.algorithms.SpringLayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="338886760">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.SpringLayoutAlgorithm.Zest1"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="src/org/eclipse/zest/layouts/algorithms/TreeLayoutAlgorithm.java" type="org.eclipse.zest.layouts.algorithms.TreeLayoutAlgorithm">
+        <filter comment="Removal of deprecated Zest 1.x API" id="338886760">
+            <message_arguments>
+                <message_argument value="org.eclipse.zest.layouts.algorithms.TreeLayoutAlgorithm.Zest1"/>
+                <message_argument value="org.eclipse.zest.layouts_2.1.0"/>
             </message_arguments>
         </filter>
     </resource>
