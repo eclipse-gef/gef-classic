@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2004, 2025 IBM Corporation and others.
+ * Copyright (c) 2004, 2026 IBM Corporation and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -33,6 +33,7 @@ import org.eclipse.swt.widgets.Shell;
 
 import org.eclipse.draw2d.ColorConstants;
 import org.eclipse.draw2d.SWTGraphics;
+import org.eclipse.draw2d.ScaledGraphics;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -434,6 +435,33 @@ public class AdvancedGraphicsTests extends BaseTestCase {
 		g.rotate(14.753f);
 		assertEquals(3.22, g.getAbsoluteScale(), 1e-2);
 		g.restoreState();
+	}
+
+	@Test
+	public void testModifyingReturnedLineAttributesKeepsState() {
+		g.setLineAttributes(new LineAttributes(3.0f, SWT.CAP_FLAT, SWT.JOIN_MITER, SWT.LINE_CUSTOM,
+				new float[] { 4.0f, 2.0f }, 0.0f, 10.0f));
+
+		LineAttributes returned = g.getLineAttributes();
+		returned.width = 7.0f;
+		returned.dash[0] = 9.0f;
+
+		LineAttributes current = g.getLineAttributes();
+		assertEquals(3.0f, current.width);
+		assertArrayEquals(new float[] { 4.0f, 2.0f }, current.dash);
+	}
+
+	@Test
+	@SuppressWarnings({ "removal", "deprecation" })
+	public void testScaledGraphicsGetLineAttributesKeepsLineWidth() {
+		ScaledGraphics scaled = new ScaledGraphics(g);
+		scaled.scale(2.0);
+		scaled.setLineWidthFloat(1.5f);
+
+		scaled.getLineAttributes();
+
+		assertEquals(3.0f, g.getLineWidthFloat());
+		scaled.dispose();
 	}
 
 	@Test

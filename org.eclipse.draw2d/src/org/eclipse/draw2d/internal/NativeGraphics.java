@@ -353,7 +353,7 @@ public abstract class NativeGraphics extends Graphics {
 	 */
 	@Override
 	public LineAttributes getLineAttributes() {
-		return currentState.lineAttributes;
+		return SWTGraphics.clone(currentState.lineAttributes);
 	}
 
 	/**
