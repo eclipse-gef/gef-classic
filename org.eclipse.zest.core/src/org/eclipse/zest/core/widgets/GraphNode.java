@@ -27,7 +27,6 @@ import org.eclipse.swt.widgets.Display;
 import org.eclipse.zest.core.widgets.internal.ContainerFigure;
 import org.eclipse.zest.core.widgets.internal.GraphLabel;
 import org.eclipse.zest.core.widgets.internal.ZestRootLayer;
-import org.eclipse.zest.layouts.LayoutEntity;
 import org.eclipse.zest.layouts.constraints.LayoutConstraint;
 
 import org.eclipse.draw2d.Animation;
@@ -73,13 +72,6 @@ public class GraphNode extends GraphItem {
 	private Font font;
 	private boolean cacheLabel;
 	private boolean visible = true;
-	/**
-	 * @deprecated Not used in Zest 2.x. This class will be removed in a future
-	 *             release.
-	 */
-	@SuppressWarnings("removal")
-	@Deprecated(since = "1.12", forRemoval = true)
-	private LayoutEntity layoutEntity;
 
 	protected Graph graph;
 	protected IContainer parent;
@@ -197,7 +189,6 @@ public class GraphNode extends GraphItem {
 		this.graph.getGraphDecorator().decorateNode(this);
 		this.cacheLabel = false;
 		this.setText(text);
-		this.layoutEntity = new LayoutGraphNode();
 		if (image != null) {
 			this.setImage(image);
 		}
@@ -214,19 +205,6 @@ public class GraphNode extends GraphItem {
 	@Override
 	public String toString() {
 		return "GraphModelNode: " + getText(); //$NON-NLS-1$
-	}
-
-	/**
-	 * @deprecated Not used in Zest 2.x. This class will be removed in a future
-	 *             release.
-	 * @nooverride This method is not intended to be re-implemented or extended by
-	 *             clients.
-	 * @noreference This method is not intended to be referenced by clients.
-	 */
-	@SuppressWarnings("removal")
-	@Deprecated(since = "1.12", forRemoval = true)
-	public LayoutEntity getLayoutEntity() {
-		return layoutEntity;
 	}
 
 	/*
@@ -995,88 +973,6 @@ public class GraphNode extends GraphItem {
 	@Override
 	public int getItemType() {
 		return NODE;
-	}
-
-	@SuppressWarnings("removal")
-	class LayoutGraphNode implements LayoutEntity {
-		Object layoutInformation = null;
-
-		@Override
-		public double getHeightInLayout() {
-			return getSize().height;
-		}
-
-		@Override
-		public Object getLayoutInformation() {
-			return layoutInformation;
-		}
-
-		@Override
-		public String toString() {
-			return getText();
-		}
-
-		@Override
-		public double getWidthInLayout() {
-			return getSize().width;
-		}
-
-		@Override
-		public double getXInLayout() {
-			return getLocation().x;
-		}
-
-		@Override
-		public double getYInLayout() {
-			return getLocation().y;
-		}
-
-		@Override
-		public void populateLayoutConstraint(LayoutConstraint constraint) {
-			invokeLayoutListeners(constraint);
-		}
-
-		@Override
-		public void setLayoutInformation(Object internalEntity) {
-			this.layoutInformation = internalEntity;
-
-		}
-
-		@Override
-		public void setLocationInLayout(double x, double y) {
-			setLocation(x, y);
-		}
-
-		@Override
-		public void setSizeInLayout(double width, double height) {
-			setSize(width, height);
-		}
-
-		/**
-		 * Compares two nodes.
-		 */
-		@Override
-		public int compareTo(Object otherNode) {
-			int rv = 0;
-			if (otherNode instanceof GraphNode node) {
-				if (getText() != null) {
-					rv = getText().compareTo(node.getText());
-				}
-			}
-			return rv;
-		}
-
-		@Override
-		public Object getGraphData() {
-			return GraphNode.this;
-		}
-
-		@Override
-		public void setGraphData(Object o) {
-			// TODO Auto-generated method stub
-
-		}
-
 	}
 
 	/**

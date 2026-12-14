@@ -27,11 +27,7 @@ import org.eclipse.zest.core.widgets.internal.AspectRatioFreeformLayer;
 import org.eclipse.zest.core.widgets.internal.ContainerFigure;
 import org.eclipse.zest.core.widgets.internal.ExpandGraphLabel;
 import org.eclipse.zest.core.widgets.internal.ZestRootLayer;
-import org.eclipse.zest.layouts.InvalidLayoutConfiguration;
 import org.eclipse.zest.layouts.LayoutAlgorithm;
-import org.eclipse.zest.layouts.LayoutEntity;
-import org.eclipse.zest.layouts.LayoutRelationship;
-import org.eclipse.zest.layouts.LayoutStyles;
 import org.eclipse.zest.layouts.algorithms.TreeLayoutAlgorithm;
 import org.eclipse.zest.layouts.dataStructures.DisplayIndependentRectangle;
 import org.eclipse.zest.layouts.interfaces.LayoutContext;
@@ -518,9 +514,7 @@ public class GraphContainer extends GraphNode implements IContainer2 {
 	@Override
 	public void setLayoutAlgorithm(LayoutAlgorithm algorithm, boolean applyLayout) {
 		this.layoutAlgorithm = algorithm;
-		if (!(layoutAlgorithm instanceof LayoutAlgorithm.Zest1)) {
-			this.layoutAlgorithm.setLayoutContext(getLayoutContext());
-		}
+		this.layoutAlgorithm.setLayoutContext(getLayoutContext());
 		if (applyLayout) {
 			applyLayout();
 		}
@@ -555,60 +549,22 @@ public class GraphContainer extends GraphNode implements IContainer2 {
 		return new DisplayIndependentRectangle(25, 25, width - 50, height - 50);
 	}
 
-	@SuppressWarnings("deprecation")
 	@Override
 	public void applyLayout() {
 		if ((this.getNodes().isEmpty())) {
 			return;
 		}
 
-		int layoutStyle = 0;
-
-		if (checkStyle(ZestStyles.NODES_NO_LAYOUT_RESIZE)) {
-			layoutStyle = LayoutStyles.NO_LAYOUT_NODE_RESIZING;
-		}
-
 		if (layoutAlgorithm == null) {
-			layoutAlgorithm = new TreeLayoutAlgorithm.Zest1(layoutStyle);
+			layoutAlgorithm = new TreeLayoutAlgorithm();
+			layoutAlgorithm.setLayoutContext(layoutContext);
 		}
 
-		try {
-			Animation.markBegin();
-			if (layoutAlgorithm instanceof LayoutAlgorithm.Zest1 zest1) {
-				zest1.setStyle(zest1.getStyle() | layoutStyle);
-
-				// calculate the size for the layout algorithm
-				// Dimension d = this.scalledLayer.getSize();
-				Dimension d = new Dimension();
-				d.width = (int) SCALED_WIDTH;
-				d.height = (int) SCALED_HEIGHT;
-
-				d.width = d.width - 10;
-				d.height = d.height - 10;
-				// if (d.height <= 0) {
-				// d.height = (CONTAINER_HEIGHT);
-				// }
-				// d.scale(1 / this.scalledLayer.getScale());
-
-				if (d.isEmpty()) {
-					return;
-				}
-				LayoutRelationship[] connectionsToLayout = getGraph().getConnectionsToLayout(getNodes());
-				LayoutEntity[] nodesToLayout = getGraph().getNodesToLayout(getNodes());
-
-				zest1.applyLayout(nodesToLayout, connectionsToLayout, 25, 25, d.width - 50, d.height - 50, false,
-						false);
-			} else {
-				layoutAlgorithm.applyLayout(true);
-				layoutContext.flushChanges(false);
-			}
-			Animation.run(ANIMATION_TIME);
-			getFigure().getUpdateManager().performUpdate();
-
-		} catch (InvalidLayoutConfiguration e) {
-			e.printStackTrace();
-		}
-
+		Animation.markBegin();
+		layoutAlgorithm.applyLayout(true);
+		layoutContext.flushChanges(false);
+		Animation.run(ANIMATION_TIME);
+		getFigure().getUpdateManager().performUpdate();
 	}
 
 	/**

@@ -14,14 +14,12 @@
  *******************************************************************************/
 package org.eclipse.zest.layouts;
 
-import java.util.Comparator;
-import java.util.List;
-
+import org.eclipse.zest.layouts.algorithms.AbstractLayoutAlgorithm;
 import org.eclipse.zest.layouts.interfaces.LayoutContext;
-import org.eclipse.zest.layouts.progress.ProgressListener;
 
 /**
- * A simple interface used by all layouts.
+ * A simple interface used by all layouts. Consumers should extend
+ * {@link AbstractLayoutAlgorithm} instead.
  *
  *
  * @author Casey Best
@@ -29,131 +27,7 @@ import org.eclipse.zest.layouts.progress.ProgressListener;
  * @noextend This interface is not intended to be extended by clients.
  * @noimplement This interface is not intended to be implemented by clients.
  */
-@SuppressWarnings("rawtypes")
 public interface LayoutAlgorithm {
-
-	/**
-	 * Collection of Zest 1.x methods. Used for backwards compatibility.
-	 *
-	 * @since 2.0
-	 * @deprecated Use {@link LayoutAlgorithm} instead. This interface will be
-	 *             removed after the 2026-12 release.
-	 * @noextend This interface is not intended to be extended by clients.
-	 * @noreference This interface is not intended to be referenced by clients.
-	 * @noimplement This interface is not intended to be implemented by clients.
-	 */
-	@SuppressWarnings("removal")
-	@Deprecated(since = "2.0", forRemoval = true)
-	static interface Zest1 extends LayoutAlgorithm {
-
-		/**
-		 * Apply the layout to the given entities. The entities will be moved and
-		 * resized based on the algorithm.
-		 *
-		 * @param entitiesToLayout        Apply the algorithm to these entities
-		 * @param relationshipsToConsider Only consider these relationships when
-		 *                                applying the algorithm.
-		 * @param x                       The left side of the bounds in which the
-		 *                                layout can place the entities.
-		 * @param y                       The top side of the bounds in which the layout
-		 *                                can place the entities.
-		 * @param width                   The width of the bounds in which the layout
-		 *                                can place the entities.
-		 * @param height                  The height of the bounds in which the layout
-		 *                                can place the entities.
-		 * @param asynchronous            Should the algorithm run Asynchronously
-		 */
-		@Deprecated
-		public void applyLayout(LayoutEntity[] entitiesToLayout, LayoutRelationship[] relationshipsToConsider, double x,
-				double y, double width, double height, boolean asynchronous, boolean continuous)
-				throws InvalidLayoutConfiguration;
-
-		/**
-		 * Returns whether or not the algorithm is currenly running
-		 *
-		 * @return True if a layout algorithm is currenly running, false otherwise
-		 */
-		@Deprecated
-		public boolean isRunning();
-
-		/**
-		 * Determines the order in which the objects should be displayed. Note: Some
-		 * algorithms force a specific order, in which case this comparator will be
-		 * ignored.
-		 */
-		@Deprecated
-		public void setComparator(Comparator comparator);
-
-		/**
-		 * Filters the entities and relationships to apply the layout on
-		 */
-		@Deprecated
-		public void setFilter(Filter filter);
-
-		/**
-		 * Set the width to height ratio you want the entities to use Note: Each layout
-		 * is responsible for ensuring this ratio is used. Note: By default the layout
-		 * will use a ratio of 1.0 for each entity.
-		 */
-		@Deprecated
-		public void setEntityAspectRatio(double ratio);
-
-		/**
-		 * Returns the width to height ratio this layout will use to set the size of the
-		 * entities. Note: By default the layout will use a ratio of 1.0 for each
-		 * entity.
-		 */
-		@Deprecated
-		public double getEntityAspectRatio();
-
-		/**
-		 * A layout algorithm could take an uncomfortable amout of time to complete. To
-		 * relieve some of the mystery, the layout algorithm will notify each
-		 * ProgressListener of its progress.
-		 */
-		@Deprecated
-		public void addProgressListener(ProgressListener listener);
-
-		/**
-		 * Removes the given progress listener, preventing it from receiving any more
-		 * updates.
-		 */
-		@Deprecated
-		public void removeProgressListener(ProgressListener listener);
-
-		/**
-		 * Makes a request to this layout algorithm to stop running.
-		 */
-		@Deprecated
-		public void stop();
-
-		/**
-		 * Sets the style for this layout algorithm. This will overwrite any other style
-		 * set.
-		 *
-		 * @param style
-		 */
-		@Deprecated
-		public void setStyle(int style);
-
-		@Deprecated
-		public int getStyle();
-
-		@Deprecated
-		public void addEntity(LayoutEntity entity);
-
-		@Deprecated
-		public void addRelationship(LayoutRelationship relationship);
-
-		@Deprecated
-		public void removeEntity(LayoutEntity entity);
-
-		@Deprecated
-		public void removeRelationship(LayoutRelationship relationship);
-
-		@Deprecated
-		public void removeRelationships(List<? extends LayoutRelationship> relationships);
-	}
 
 	/**
 	 * Sets the layout context for this algorithm. The receiver will unregister from

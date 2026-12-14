@@ -359,12 +359,9 @@ class InternalLayoutContext implements LayoutContext {
 	 * always used when {@link #applyLayoutAlgorithm(boolean)} and not after firing
 	 * of events.
 	 */
-	@SuppressWarnings("removal")
 	void setLayoutAlgorithm(LayoutAlgorithm algorithm) {
 		this.layoutAlgorithm = algorithm;
-		if (!(layoutAlgorithm instanceof LayoutAlgorithm.Zest1)) {
-			this.layoutAlgorithm.setLayoutContext(this);
-		}
+		this.layoutAlgorithm.setLayoutContext(this);
 	}
 
 	LayoutAlgorithm getLayoutAlgorithm() {

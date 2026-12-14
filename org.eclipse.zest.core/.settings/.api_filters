@@ -36,32 +36,11 @@
             </message_arguments>
         </filter>
     </resource>
-    <resource path="src/org/eclipse/zest/core/widgets/GraphConnection.java" type="org.eclipse.zest.core.widgets.GraphConnection$GraphLayoutConnection">
-        <filter id="574619656">
+    <resource path="src/org/eclipse/zest/core/widgets/GraphConnection.java" type="org.eclipse.zest.core.widgets.GraphConnection">
+        <filter comment="Removal of deprecated Zest 1.x API" id="338792546">
             <message_arguments>
-                <message_argument value="LayoutRelationship"/>
-                <message_argument value="GraphLayoutConnection"/>
-            </message_arguments>
-        </filter>
-        <filter id="640712815">
-            <message_arguments>
-                <message_argument value="LayoutBendPoint"/>
-                <message_argument value="GraphLayoutConnection"/>
-                <message_argument value="getIsControlPoint()"/>
-            </message_arguments>
-        </filter>
-        <filter id="640712815">
-            <message_arguments>
-                <message_argument value="LayoutBendPoint"/>
-                <message_argument value="GraphLayoutConnection"/>
-                <message_argument value="getX()"/>
-            </message_arguments>
-        </filter>
-        <filter id="640712815">
-            <message_arguments>
-                <message_argument value="LayoutBendPoint"/>
-                <message_argument value="GraphLayoutConnection"/>
-                <message_argument value="getY()"/>
+                <message_argument value="org.eclipse.zest.core.widgets.GraphConnection"/>
+                <message_argument value="getLayoutRelationship()"/>
             </message_arguments>
         </filter>
     </resource>
@@ -86,11 +65,11 @@
             </message_arguments>
         </filter>
     </resource>
-    <resource path="src/org/eclipse/zest/core/widgets/GraphNode.java" type="org.eclipse.zest.core.widgets.GraphNode$LayoutGraphNode">
-        <filter id="574619656">
+    <resource path="src/org/eclipse/zest/core/widgets/GraphNode.java" type="org.eclipse.zest.core.widgets.GraphNode">
+        <filter comment="Removal of deprecated Zest 1.x API" id="338792546">
             <message_arguments>
-                <message_argument value="LayoutEntity"/>
-                <message_argument value="LayoutGraphNode"/>
+                <message_argument value="org.eclipse.zest.core.widgets.GraphNode"/>
+                <message_argument value="getLayoutEntity()"/>
             </message_arguments>
         </filter>
     </resource>

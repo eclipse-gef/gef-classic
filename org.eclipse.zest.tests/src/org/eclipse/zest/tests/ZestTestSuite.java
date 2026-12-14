@@ -28,7 +28,6 @@ import org.junit.platform.suite.api.Suite;
 	GraphTests.class,
 	GraphSelectionTests.class,
 	GraphViewerTests.class,
-	LayoutAlgorithmTest.class,
 	LayoutAlgorithmTests.class,
 	TagCloudTests.class,
 	TagCloudViewerTests.class

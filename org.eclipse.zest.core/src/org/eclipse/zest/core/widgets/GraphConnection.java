@@ -22,10 +22,6 @@ import org.eclipse.zest.core.widgets.internal.LoopAnchor;
 import org.eclipse.zest.core.widgets.internal.PolylineArcConnection;
 import org.eclipse.zest.core.widgets.internal.RoundedChopboxAnchor;
 import org.eclipse.zest.core.widgets.internal.ZestRootLayer;
-import org.eclipse.zest.layouts.LayoutBendPoint;
-import org.eclipse.zest.layouts.LayoutEntity;
-import org.eclipse.zest.layouts.LayoutRelationship;
-import org.eclipse.zest.layouts.constraints.LayoutConstraint;
 import org.eclipse.zest.layouts.interfaces.ConnectionLayout;
 import org.eclipse.zest.layouts.interfaces.NodeLayout;
 
@@ -41,8 +37,6 @@ import org.eclipse.draw2d.PolygonDecoration;
 import org.eclipse.draw2d.PolylineConnection;
 import org.eclipse.draw2d.Shape;
 import org.eclipse.draw2d.geometry.Point;
-import org.eclipse.draw2d.geometry.PointList;
-import org.eclipse.draw2d.geometry.PrecisionPoint;
 
 /**
  * This is the graph connection model which stores the source and destination
@@ -84,14 +78,6 @@ public class GraphConnection extends GraphItem {
 	private IFigure tooltip;
 
 	private boolean highlighted;
-	/**
-	 * /**
-	 *
-	 * @deprecated Not used in Zest 2.x. This field will be removed after the
-	 *             2026-12 release.
-	 */
-	@Deprecated(since = "1.12", forRemoval = true)
-	private GraphLayoutConnection layoutConnection = null;
 	private boolean hasCustomTooltip;
 
 	private ConnectionRouter router = null;
@@ -110,7 +96,6 @@ public class GraphConnection extends GraphItem {
 		this.graphModel = graphModel;
 		this.graphModel.getGraph().getGraphDecorator().decorateConnection(this);
 		this.curveDepth = 0;
-		this.layoutConnection = new GraphLayoutConnection();
 		this.font = Display.getDefault().getSystemFont();
 		registerConnection(source, destination);
 	}
@@ -212,21 +197,6 @@ public class GraphConnection extends GraphItem {
 			connectionFigure = createFigure();
 		}
 		return connectionFigure;
-	}
-
-	/**
-	 * Gets a proxy to this connection that can be used with the Zest layout engine
-	 *
-	 * @deprecated Not used in Zest 2.x. This method will be removed after the
-	 *             2026-12 release.
-	 * @nooverride This method is not intended to be re-implemented or extended by
-	 *             clients.
-	 * @noreference This method is not intended to be referenced by clients.
-	 */
-	@SuppressWarnings("removal")
-	@Deprecated(since = "1.12", forRemoval = true)
-	public LayoutRelationship getLayoutRelationship() {
-		return this.layoutConnection;
 	}
 
 	/**
@@ -757,88 +727,6 @@ public class GraphConnection extends GraphItem {
 	 */
 	protected PolylineConnection cachedOrNewConnectionFigure() {
 		return cachedConnectionFigure == null ? new PolylineArcConnection() : cachedConnectionFigure;
-	}
-
-	/**
-	 * @deprecated Not used in Zest 2.x. This class will be removed after the
-	 *             2026-12 release.
-	 */
-	@SuppressWarnings("removal")
-	@Deprecated(since = "1.12", forRemoval = true)
-	class GraphLayoutConnection implements LayoutRelationship {
-
-		@Deprecated
-		Object layoutInformation = null;
-
-		@Override
-		@Deprecated
-		public void clearBendPoints() {
-			connectionFigure.getPoints().removeAllPoints();
-		}
-
-		@Override
-		@Deprecated
-		public LayoutEntity getDestinationInLayout() {
-			return getDestination().getLayoutEntity();
-		}
-
-		@Override
-		@Deprecated
-		public Object getLayoutInformation() {
-			return layoutInformation;
-		}
-
-		@Override
-		@Deprecated
-		public LayoutEntity getSourceInLayout() {
-			return getSource().getLayoutEntity();
-		}
-
-		@Override
-		@Deprecated
-		public void populateLayoutConstraint(LayoutConstraint constraint) {
-			graphModel.invokeConstraintAdapters(GraphConnection.this, constraint);
-		}
-
-		@Override
-		@Deprecated
-		public void setBendPoints(LayoutBendPoint[] bendPoints) {
-			PointList points = new PointList();
-
-			// source
-			points.addPoint(getSource().getLocation().x + getSource().getSize().width / 2,
-					getSource().getLocation().y + getSource().getSize().height / 2);
-			// bend points
-			for (LayoutBendPoint p : bendPoints) {
-				if (p.getIsControlPoint()) {
-					points.addPoint(new PrecisionPoint(p.getX(), p.getY()));
-				}
-			}
-			// destination
-			points.addPoint(getDestination().getLocation().x + getDestination().getSize().width / 2,
-					getDestination().getLocation().y + getDestination().getSize().height / 2);
-
-			connectionFigure.setPoints(points);
-		}
-
-		@Override
-		@Deprecated
-		public void setLayoutInformation(Object layoutInformation) {
-			this.layoutInformation = layoutInformation;
-		}
-
-		@Override
-		@Deprecated
-		public Object getGraphData() {
-			return GraphConnection.this;
-		}
-
-		@Override
-		@Deprecated
-		public void setGraphData(Object o) {
-
-		}
-
 	}
 
 	@Override

@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -44,11 +43,7 @@ import org.eclipse.zest.core.widgets.gestures.ZoomGestureListener;
 import org.eclipse.zest.core.widgets.internal.BasicGraphDecorator;
 import org.eclipse.zest.core.widgets.internal.ContainerFigure;
 import org.eclipse.zest.core.widgets.internal.ZestRootLayer;
-import org.eclipse.zest.layouts.InvalidLayoutConfiguration;
 import org.eclipse.zest.layouts.LayoutAlgorithm;
-import org.eclipse.zest.layouts.LayoutEntity;
-import org.eclipse.zest.layouts.LayoutRelationship;
-import org.eclipse.zest.layouts.LayoutStyles;
 import org.eclipse.zest.layouts.constraints.LayoutConstraint;
 import org.eclipse.zest.layouts.dataStructures.DisplayIndependentRectangle;
 import org.eclipse.zest.layouts.interfaces.ExpandCollapseManager;
@@ -572,14 +567,9 @@ public class Graph extends FigureCanvas implements IContainer2 {
 	 *
 	 * @since 1.14
 	 */
-	@SuppressWarnings("removal")
 	public void applyLayoutNow() {
-		if (getLayoutAlgorithm() instanceof LayoutAlgorithm.Zest1) {
-			applyLayoutInternal(true);
-		} else {
-			internalGetLayoutContext().applyLayout(true);
-			layoutContext.flushChanges(false);
-		}
+		internalGetLayoutContext().applyLayout(true);
+		layoutContext.flushChanges(false);
 	}
 
 	/**
@@ -1185,65 +1175,6 @@ public class Graph extends FigureCanvas implements IContainer2 {
 	}
 
 	/**
-	 * @deprecated Not used in Zest 2.x. This method will be removed after the
-	 *             2026-12 release.
-	 */
-	@SuppressWarnings("removal")
-	@Deprecated(since = "1.12", forRemoval = true)
-	LayoutRelationship[] getConnectionsToLayout(List<GraphNode> nodesToLayout) {
-		// @tag zest.bug.156528-Filters.follows : make sure not to layout
-		// filtered connections, if the style says so.
-		LayoutRelationship[] entities;
-		if (ZestStyles.checkStyle(style, ZestStyles.IGNORE_INVISIBLE_LAYOUT)) {
-			LinkedList<LayoutRelationship> connectionList = new LinkedList<>();
-			for (GraphConnection next : this.getConnections()) {
-				if (next.isVisible() && nodesToLayout.contains(next.getSource())
-						&& nodesToLayout.contains(next.getDestination())) {
-					connectionList.add(next.getLayoutRelationship());
-				}
-			}
-			entities = connectionList.toArray(new LayoutRelationship[] {});
-		} else {
-			LinkedList<LayoutRelationship> nodeList = new LinkedList<>();
-			for (GraphConnection next : this.getConnections()) {
-				if (nodesToLayout.contains(next.getSource()) && nodesToLayout.contains(next.getDestination())) {
-					nodeList.add(next.getLayoutRelationship());
-				}
-			}
-			entities = nodeList.toArray(new LayoutRelationship[] {});
-		}
-		return entities;
-	}
-
-	/**
-	 * @deprecated Not used in Zest 2.x. This method will be removed after the
-	 *             2026-12 release.
-	 */
-	@SuppressWarnings("removal")
-	@Deprecated(since = "1.12", forRemoval = true)
-	LayoutEntity[] getNodesToLayout(List<? extends GraphNode> nodes) {
-		// @tag zest.bug.156528-Filters.follows : make sure not to layout
-		// filtered nodes, if the style says so.
-		LayoutEntity[] entities;
-		if (ZestStyles.checkStyle(style, ZestStyles.IGNORE_INVISIBLE_LAYOUT)) {
-			LinkedList<LayoutEntity> nodeList = new LinkedList<>();
-			for (GraphNode next : nodes) {
-				if (next.isVisible()) {
-					nodeList.add(next.getLayoutEntity());
-				}
-			}
-			entities = nodeList.toArray(new LayoutEntity[] {});
-		} else {
-			LinkedList<LayoutEntity> nodeList = new LinkedList<>();
-			for (GraphNode next : nodes) {
-				nodeList.add(next.getLayoutEntity());
-			}
-			entities = nodeList.toArray(new LayoutEntity[] {});
-		}
-		return entities;
-	}
-
-	/**
 	 * Clear the graph of all its content.
 	 *
 	 * @since 1.14
@@ -1396,7 +1327,6 @@ public class Graph extends FigureCanvas implements IContainer2 {
 		}
 	}
 
-	@SuppressWarnings({ "removal", "deprecation" })
 	private void applyLayoutInternal(boolean clean) {
 		if ((internalGetLayoutContext().getLayoutAlgorithm() == null) || this.getNodes().isEmpty()) {
 			return;
@@ -1408,47 +1338,12 @@ public class Graph extends FigureCanvas implements IContainer2 {
 					if (Graph.this.isDisposed()) {
 						return;
 					}
-					int layoutStyle = 0;
-
-					if ((nodeStyle & ZestStyles.NODES_NO_LAYOUT_RESIZE) > 0) {
-						layoutStyle = LayoutStyles.NO_LAYOUT_NODE_RESIZING;
-					}
 
 					if ((nodeStyle & ZestStyles.NODES_NO_LAYOUT_ANIMATION) == 0) {
 						Animation.markBegin();
 					}
-					if (getLayoutAlgorithm() instanceof LayoutAlgorithm.Zest1 zest1) {
-						try {
-							zest1.setStyle(zest1.getStyle() | layoutStyle);
-
-							// calculate the size for the layout algorithm
-							Dimension d = this.getViewport().getSize();
-							d.width = d.width - 10;
-							d.height = d.height - 10;
-
-							if (this.preferredSize.width >= 0) {
-								d.width = preferredSize.width;
-							}
-							if (this.preferredSize.height >= 0) {
-								d.height = preferredSize.height;
-							}
-
-							if (d.isEmpty()) {
-								return;
-							}
-							LayoutRelationship[] connectionsToLayout = getConnectionsToLayout(nodes);
-							LayoutEntity[] nodesToLayout = getNodesToLayout(getNodes());
-
-							zest1.applyLayout(nodesToLayout, connectionsToLayout, 0, 0, d.width, d.height, false,
-									false);
-
-						} catch (InvalidLayoutConfiguration e) {
-							e.printStackTrace();
-						}
-					} else {
-						internalGetLayoutContext().applyLayout(scheduledLayoutClean);
-						layoutContext.flushChanges(false);
-					}
+					internalGetLayoutContext().applyLayout(scheduledLayoutClean);
+					layoutContext.flushChanges(false);
 					Animation.run(getData(KEY_ANIMATION_TIME) instanceof Integer val ? val : ANIMATION_TIME);
 					getLightweightSystem().getUpdateManager().performUpdate();
 					synchronized (Graph.this) {
