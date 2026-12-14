@@ -71,6 +71,7 @@ import org.junit.platform.suite.api.Suite;
 	PrecisionTests.class,
 	AWTGraphicsTest.class,
 	ScaledGraphicsTest.class,
+	ScaledGraphicsLineAttributesTest.class,
 	HSLTest.class,
 	ImagePrintFigureOperationTest.class,
 	DrawableFigureUtilitiesTest.class
