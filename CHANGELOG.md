@@ -2,6 +2,12 @@
 
 ## Draw2D
 
+- `ScaledGraphics` and `PrinterGraphics` now scale line dash patterns and
+  dash offsets with the zoom, like the line width, and `getLineAttributes()`
+  returns them unzoomed. Code that scaled dashes itself to compensate for the
+  missing scaling has to drop its own scaling, as the dashes are scaled twice
+  otherwise.
+
 ## GEF
 
 - New theming example view (`org.eclipse.gef.examples.theming`) to try out

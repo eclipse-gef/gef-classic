@@ -67,6 +67,10 @@ public class ScaledGraphics extends Graphics {
 		private Font font;
 		private float lineWidth;
 		private double zoom;
+		private float[] lineDash;
+		private boolean lineDashIntValues;
+		private float lineDashOffset;
+		private int lineStyle = SWT.LINE_SOLID;
 
 		/**
 		 * Constructs a new, uninitialized State object.
@@ -164,6 +168,24 @@ public class ScaledGraphics extends Graphics {
 	private final FontHeightCache localCache = new FontHeightCache();
 	private Font localFont;
 	private float localLineWidth;
+	/**
+	 * The unzoomed dash pattern as last set on this graphics, or {@code null} if
+	 * no dash pattern is set. Kept unzoomed (like {@link #localLineWidth}), so that
+	 * it can be reported and zoomed again without rounding errors.
+	 */
+	private float[] localLineDash;
+	/**
+	 * Whether {@link #localLineDash} was set with integer values, so that it is
+	 * zoomed and passed on as integer values again.
+	 */
+	private boolean localLineDashIntValues;
+	private float localLineDashOffset;
+	/**
+	 * The line style as last set on this graphics. Needed to restore it after
+	 * re-applying a dash pattern, as setting a dash pattern implicitly switches
+	 * to {@link SWT#LINE_CUSTOM}.
+	 */
+	private int localLineStyle = SWT.LINE_SOLID;
 	private final List<State> stack = new ArrayList<>();
 	private int stackPointer = 0;
 	private final FontHeightCache targetCache = new FontHeightCache();
@@ -183,6 +205,10 @@ public class ScaledGraphics extends Graphics {
 			zoom = scaledGraphics.zoom;
 			fractionalX = scaledGraphics.fractionalX;
 			fractionalY = scaledGraphics.fractionalY;
+			localLineDash = scaledGraphics.localLineDash;
+			localLineDashIntValues = scaledGraphics.localLineDashIntValues;
+			localLineDashOffset = scaledGraphics.localLineDashOffset;
+			localLineStyle = scaledGraphics.localLineStyle;
 		} else {
 			graphics = g;
 		}
@@ -694,8 +720,23 @@ public class ScaledGraphics extends Graphics {
 	@SuppressWarnings("all")
 	@Override
 	public LineAttributes getLineAttributes() {
-		LineAttributes a = graphics.getLineAttributes();
+		// a copy, as the wrapped graphics may return its live state
+		LineAttributes a = SWTGraphics.clone(graphics.getLineAttributes());
 		a.width = getLocalLineWidth();
+		// dash state never set through this graphics is the wrapped one (see
+		// applyLocalLineDash()), which is in zoomed units
+		if (localLineDash != null) {
+			a.dash = localLineDash.clone();
+		} else if (a.dash != null) {
+			for (int i = 0; i < a.dash.length; i++) {
+				a.dash[i] = unzoomLineDashValue(a.dash[i]);
+			}
+		}
+		if (localLineDashOffset != 0) {
+			a.dashOffset = localLineDashOffset;
+		} else {
+			a.dashOffset = unzoomLineDashValue(a.dashOffset);
+		}
 		return a;
 	}
 
@@ -741,8 +782,13 @@ public class ScaledGraphics extends Graphics {
 			s = stack.get(stackPointer);
 			s.setValues(zoom, fractionalX, fractionalY, getLocalFont(), localLineWidth);
 		} else {
-			stack.add(new State(zoom, fractionalX, fractionalY, getLocalFont(), localLineWidth));
+			s = new State(zoom, fractionalX, fractionalY, getLocalFont(), localLineWidth);
+			stack.add(s);
 		}
+		s.lineDash = localLineDash;
+		s.lineDashIntValues = localLineDashIntValues;
+		s.lineDashOffset = localLineDashOffset;
+		s.lineStyle = localLineStyle;
 		stackPointer++;
 
 		graphics.pushState();
@@ -751,6 +797,13 @@ public class ScaledGraphics extends Graphics {
 	private void restoreLocalState(State state) {
 		this.fractionalX = state.appliedX;
 		this.fractionalY = state.appliedY;
+		// The underlying graphics has already restored its (zoomed) dash state, so
+		// only the local values are restored. This has to happen before setScale(),
+		// which re-applies the local dash state if the zoom changes.
+		this.localLineDash = state.lineDash;
+		this.localLineDashIntValues = state.lineDashIntValues;
+		this.localLineDashOffset = state.lineDashOffset;
+		this.localLineStyle = state.lineStyle;
 		setScale(state.zoom);
 		setLocalFont(state.font);
 		setLocalLineWidth(state.lineWidth);
@@ -902,7 +955,16 @@ public class ScaledGraphics extends Graphics {
 	@SuppressWarnings("all")
 	@Override
 	public void setLineDash(int[] dash) {
-		graphics.setLineDash(dash);
+		graphics.setLineDash(zoomLineDashValues(dash));
+		if (dash == null) {
+			setLocalLineDash(null, false, SWT.LINE_SOLID);
+		} else {
+			float[] floatDash = new float[dash.length];
+			for (int i = 0; i < dash.length; i++) {
+				floatDash[i] = dash[i];
+			}
+			setLocalLineDash(floatDash, true, SWT.LINE_CUSTOM);
+		}
 	}
 
 	/**
@@ -911,7 +973,9 @@ public class ScaledGraphics extends Graphics {
 	@SuppressWarnings("all")
 	@Override
 	public void setLineDash(float[] dash) {
-		graphics.setLineDash(dash);
+		graphics.setLineDash(zoomLineDashValues(dash));
+		setLocalLineDash(dash == null ? null : dash.clone(), false,
+				dash == null ? SWT.LINE_SOLID : SWT.LINE_CUSTOM);
 	}
 
 	/**
@@ -920,7 +984,8 @@ public class ScaledGraphics extends Graphics {
 	@SuppressWarnings("all")
 	@Override
 	public void setLineDashOffset(float value) {
-		graphics.setLineDashOffset(value);
+		graphics.setLineDashOffset(zoomLineDashValue(value));
+		localLineDashOffset = value;
 	}
 
 	/**
@@ -937,6 +1002,7 @@ public class ScaledGraphics extends Graphics {
 	@Override
 	public void setLineStyle(int style) {
 		graphics.setLineStyle(style);
+		localLineStyle = style;
 	}
 
 	/** @see Graphics#setLineMiterLimit(float) */
@@ -964,8 +1030,45 @@ public class ScaledGraphics extends Graphics {
 	@SuppressWarnings("all")
 	@Override
 	public void setLineAttributes(LineAttributes attributes) {
-		graphics.setLineAttributes(attributes);
+		LineAttributes zoomedLineAttributes = new LineAttributes(zoomLineWidth(attributes.width), attributes.cap,
+				attributes.join, attributes.style, zoomLineDashValues(attributes.dash),
+				zoomLineDashValue(attributes.dashOffset), attributes.miterLimit);
+		graphics.setLineAttributes(zoomedLineAttributes);
 		setLocalLineWidth(attributes.width);
+		setLocalLineDash(attributes.dash == null ? null : attributes.dash.clone(), false, attributes.style);
+		localLineDashOffset = attributes.dashOffset;
+	}
+
+	private void setLocalLineDash(float[] dash, boolean intValues, int style) {
+		localLineDash = dash;
+		localLineDashIntValues = intValues;
+		localLineStyle = style;
+	}
+
+	/**
+	 * Applies the local dash state to the underlying graphics with the current
+	 * zoom. Only the state set through this graphics is applied, so a dash state
+	 * of the underlying graphics that was never changed here is left untouched.
+	 */
+	private void applyLocalLineDash() {
+		if (localLineDash != null) {
+			if (localLineDashIntValues) {
+				int[] intDash = new int[localLineDash.length];
+				for (int i = 0; i < intDash.length; i++) {
+					intDash[i] = (int) localLineDash[i];
+				}
+				graphics.setLineDash(zoomLineDashValues(intDash));
+			} else {
+				graphics.setLineDash(zoomLineDashValues(localLineDash));
+			}
+			// setting a dash pattern implicitly switches to a custom line style
+			if (localLineStyle != SWT.LINE_CUSTOM) {
+				graphics.setLineStyle(localLineStyle);
+			}
+		}
+		if (localLineDashOffset != 0) {
+			graphics.setLineDashOffset(zoomLineDashValue(localLineDashOffset));
+		}
 	}
 
 	private void setLocalFont(Font f) {
@@ -984,6 +1087,7 @@ public class ScaledGraphics extends Graphics {
 			this.zoom = value;
 			graphics.setFont(zoomFont(getLocalFont()));
 			graphics.setLineWidthFloat(zoomLineWidth(localLineWidth));
+			applyLocalLineDash();
 		}
 	}
 
@@ -1055,6 +1159,79 @@ public class ScaledGraphics extends Graphics {
 		return getCachedFont(new FontKey(f, zoomedFontHeight));
 	}
 
+	/**
+	 * Zooms integer dash lengths, rounding each length on its own. A positive
+	 * value never becomes shorter than one pixel, as the underlying graphics
+	 * reject non-positive dash lengths. In a pattern with an even number of
+	 * values, the length added to reach one pixel is taken from the following
+	 * gaps (the values at odd indices), as far as they stay at least one pixel
+	 * long, so that the dashes keep their spacing. A pattern with an odd number
+	 * of values swaps dashes and gaps on every repetition, so no length is taken
+	 * there. {@code null} (no dashes) is passed through.
+	 */
+	private int[] zoomLineDashValues(int[] sizes) {
+		if (sizes == null) {
+			return null;
+		}
+		int[] zoomedSizes = new int[sizes.length];
+		boolean shortenGaps = sizes.length % 2 == 0;
+		int excess = 0;
+		for (int i = 0; i < sizes.length; i++) {
+			int zoomedSize = Math.round(zoomLineDashValue(sizes[i]));
+			if (sizes[i] > 0) {
+				if (shortenGaps && i % 2 == 1) {
+					zoomedSize -= excess;
+					excess = 0;
+				}
+				if (zoomedSize < 1) {
+					excess += 1 - zoomedSize;
+					zoomedSize = 1;
+				}
+			}
+			zoomedSizes[i] = zoomedSize;
+		}
+		return zoomedSizes;
+	}
+
+	/**
+	 * Zooms float dash lengths. A value of at least one never becomes shorter than
+	 * one pixel, as the underlying graphics may truncate the values to integers
+	 * (without advanced graphics) and reject non-positive dash lengths. Shorter
+	 * values are only zoomed, as their caller asked for sub-pixel dashes. In a
+	 * pattern with an even number of values, the length added to reach one pixel
+	 * is taken from the following gaps (the values at odd indices), as far as
+	 * they stay at least one pixel long, so that the dashes keep their spacing. A
+	 * pattern with an odd number of values swaps dashes and gaps on every
+	 * repetition, so no length is taken there. {@code null} (no dashes) is passed
+	 * through.
+	 */
+	private float[] zoomLineDashValues(float[] sizes) {
+		if (sizes == null) {
+			return null;
+		}
+		float[] zoomedSizes = new float[sizes.length];
+		boolean shortenGaps = sizes.length % 2 == 0;
+		// computed in double precision, so that a shortened gap that is a whole
+		// number does not end up just below it, which the underlying graphics
+		// would truncate without advanced graphics
+		double excess = 0;
+		for (int i = 0; i < sizes.length; i++) {
+			double zoomedSize = sizes[i] * zoom;
+			if (sizes[i] >= 1) {
+				if (shortenGaps && i % 2 == 1) {
+					zoomedSize -= excess;
+					excess = 0;
+				}
+				if (zoomedSize < 1) {
+					excess += 1 - zoomedSize;
+					zoomedSize = 1;
+				}
+			}
+			zoomedSizes[i] = (float) zoomedSize;
+		}
+		return zoomedSizes;
+	}
+
 	@Deprecated
 	int zoomFontHeight(int height) {
 		return (int) (zoom * height);
@@ -1063,6 +1240,32 @@ public class ScaledGraphics extends Graphics {
 	@Deprecated
 	float zoomLineWidth(float w) {
 		return (float) (w * zoom);
+	}
+
+	/**
+	 * Zooms a dash length or dash offset. Unlike {@link #zoomLineWidth(float)}, it
+	 * cannot be overridden, so that adaptations of the line width do not affect the
+	 * dashes.
+	 */
+	private float zoomLineDashValue(float value) {
+		return (float) (value * zoom);
+	}
+
+	/**
+	 * Unzooms a dash length or dash offset of the wrapped graphics. Zooming the
+	 * result again gives at least the original value, not a value just below it,
+	 * which the wrapped graphics would truncate without advanced graphics.
+	 */
+	private float unzoomLineDashValue(float value) {
+		if (value == 0 || zoom <= 0) {
+			return value;
+		}
+		float unzoomed = (float) (value / zoom);
+		// compared in double precision, like the one-pixel minimum when zooming
+		while (unzoomed * zoom < value) {
+			unzoomed = Math.nextUp(unzoomed);
+		}
+		return unzoomed;
 	}
 
 	private int[] zoomPointList(int[] points) {
