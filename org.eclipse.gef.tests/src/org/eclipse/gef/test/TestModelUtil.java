@@ -11,19 +11,29 @@
  *     IBM Corporation - initial API and implementation
  *******************************************************************************/
 
-package org.eclipse.gef.examples.text.model;
+package org.eclipse.gef.test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
-import junit.framework.TestCase;
+import org.eclipse.gef.examples.text.model.Block;
+import org.eclipse.gef.examples.text.model.Container;
+import org.eclipse.gef.examples.text.model.ModelElement;
+import org.eclipse.gef.examples.text.model.ModelUtil;
+import org.eclipse.gef.examples.text.model.TextRun;
+
+import org.junit.jupiter.api.Test;
 
 /**
  * @since 3.1
  */
-public class TestModelUtil extends TestCase {
+public class TestModelUtil {
 
 	static List<ModelElement> result;
 
+	@Test
 	@SuppressWarnings("static-method")
 	public void testNestedBegin() {
 		Container doc = new Block(Container.TYPE_ROOT);
@@ -62,6 +72,7 @@ public class TestModelUtil extends TestCase {
 
 	}
 
+	@Test
 	@SuppressWarnings("static-method")
 	public void testNestedEnd() {
 		Container doc = new Block(Container.TYPE_ROOT);
