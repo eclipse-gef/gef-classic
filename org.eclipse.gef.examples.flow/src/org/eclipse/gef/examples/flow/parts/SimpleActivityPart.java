@@ -16,7 +16,6 @@ import java.util.Map;
 
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Label;
-import org.eclipse.draw2d.PositionConstants;
 import org.eclipse.draw2d.geometry.Insets;
 import org.eclipse.draw2d.graph.CompoundDirectedGraph;
 import org.eclipse.draw2d.graph.Node;
@@ -53,14 +52,18 @@ public class SimpleActivityPart extends ActivityPart {
 	protected IFigure createFigure() {
 		Label l = new SimpleActivityLabel();
 		l.addLayoutListener(LayoutAnimator.getDefault());
-		l.setLabelAlignment(PositionConstants.LEFT);
 		l.setIcon(FlowImages.GEAR);
 		return l;
 	}
 
 	@Override
 	int getAnchorOffset() {
-		return 9;
+		return -1;
+	}
+
+	@Override
+	int getAnchorInset() {
+		return SimpleActivityLabel.HALO;
 	}
 
 	@Override

@@ -132,12 +132,15 @@ public abstract class ActivityPart extends AbstractGraphicalEditPart implements 
 
 	abstract int getAnchorOffset();
 
+	/** Returns the space between the bounds of the figure and the edges connections attach to. */
+	abstract int getAnchorInset();
+
 	/**
 	 * @see NodeEditPart#getSourceConnectionAnchor(org.eclipse.gef.ConnectionEditPart)
 	 */
 	@Override
 	public ConnectionAnchor getSourceConnectionAnchor(ConnectionEditPart connection) {
-		return new BottomAnchor(getFigure(), getAnchorOffset());
+		return new BottomAnchor(getFigure(), getAnchorOffset(), getAnchorInset());
 	}
 
 	/**
@@ -145,7 +148,7 @@ public abstract class ActivityPart extends AbstractGraphicalEditPart implements 
 	 */
 	@Override
 	public ConnectionAnchor getSourceConnectionAnchor(Request request) {
-		return new BottomAnchor(getFigure(), getAnchorOffset());
+		return new BottomAnchor(getFigure(), getAnchorOffset(), getAnchorInset());
 	}
 
 	/**
@@ -153,7 +156,7 @@ public abstract class ActivityPart extends AbstractGraphicalEditPart implements 
 	 */
 	@Override
 	public ConnectionAnchor getTargetConnectionAnchor(ConnectionEditPart connection) {
-		return new TopAnchor(getFigure(), getAnchorOffset());
+		return new TopAnchor(getFigure(), getAnchorOffset(), getAnchorInset());
 	}
 
 	/**
@@ -161,7 +164,7 @@ public abstract class ActivityPart extends AbstractGraphicalEditPart implements 
 	 */
 	@Override
 	public ConnectionAnchor getTargetConnectionAnchor(Request request) {
-		return new TopAnchor(getFigure(), getAnchorOffset());
+		return new TopAnchor(getFigure(), getAnchorOffset(), getAnchorInset());
 	}
 
 	protected void performDirectEdit() {

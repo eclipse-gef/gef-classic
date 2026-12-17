@@ -15,18 +15,27 @@ package org.eclipse.gef.examples.flow.parts;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.eclipse.swt.graphics.Color;
+import org.eclipse.swt.widgets.Control;
+
+import org.eclipse.jface.util.IPropertyChangeListener;
+import org.eclipse.ui.PlatformUI;
+
 import org.eclipse.draw2d.Animation;
 import org.eclipse.draw2d.Container;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.geometry.Rectangle;
 import org.eclipse.draw2d.graph.CompoundDirectedGraph;
 
+import org.eclipse.gef.EditPart;
 import org.eclipse.gef.EditPolicy;
+import org.eclipse.gef.GraphicalEditPart;
 import org.eclipse.gef.commands.CommandStack;
 import org.eclipse.gef.commands.CommandStackEventListener;
 import org.eclipse.gef.editparts.AbstractGraphicalEditPart;
 import org.eclipse.gef.editpolicies.RootComponentEditPolicy;
 
+import org.eclipse.gef.examples.flow.figures.FlowColors;
 import org.eclipse.gef.examples.flow.policies.ActivityContainerEditPolicy;
 import org.eclipse.gef.examples.flow.policies.StructuredActivityLayoutEditPolicy;
 
@@ -50,6 +59,16 @@ public class ActivityDiagramPart extends StructuredActivityPart {
 		}
 	};
 
+	private final IPropertyChangeListener themeListener = event -> {
+		Control control = getViewer().getControl();
+		// deferred, as the theme changes one color at a time
+		control.getDisplay().asyncExec(() -> {
+			if (!control.isDisposed() && isActive()) {
+				refreshColors();
+			}
+		});
+	};
+
 	@Override
 	protected void applyOwnResults(CompoundDirectedGraph graph, Map<AbstractGraphicalEditPart, Object> map) {
 		// we don't want to do anything here.
@@ -62,6 +81,9 @@ public class ActivityDiagramPart extends StructuredActivityPart {
 	public void activate() {
 		super.activate();
 		getViewer().getEditDomain().getCommandStack().addCommandStackEventListener(stackListener);
+		if (PlatformUI.isWorkbenchRunning()) {
+			PlatformUI.getWorkbench().getThemeManager().addPropertyChangeListener(themeListener);
+		}
 	}
 
 	/**
@@ -113,8 +135,22 @@ public class ActivityDiagramPart extends StructuredActivityPart {
 	 */
 	@Override
 	public void deactivate() {
+		if (PlatformUI.isWorkbenchRunning()) {
+			PlatformUI.getWorkbench().getThemeManager().removePropertyChangeListener(themeListener);
+		}
 		getViewer().getEditDomain().getCommandStack().removeCommandStackEventListener(stackListener);
 		super.deactivate();
+	}
+
+	/** Applies the colors of the current theme, also to figures that cache them. */
+	private void refreshColors() {
+		refreshVisuals();
+		for (EditPart part : getViewer().getEditPartRegistry().values()) {
+			if (part instanceof TransitionPart transition) {
+				transition.refreshVisuals();
+			}
+		}
+		((GraphicalEditPart) getRoot()).getFigure().repaint();
 	}
 
 	/**
@@ -130,7 +166,13 @@ public class ActivityDiagramPart extends StructuredActivityPart {
 	 */
 	@Override
 	protected void refreshVisuals() {
-		// we don't want to do anything here.
+		Color background = FlowColors.background();
+		if (background != null) {
+			// the root figure fills the canvas, and unlike the canvas the CSS engine leaves it alone
+			IFigure root = ((GraphicalEditPart) getRoot()).getFigure();
+			root.setOpaque(true);
+			root.setBackgroundColor(background);
+		}
 	}
 
 }
