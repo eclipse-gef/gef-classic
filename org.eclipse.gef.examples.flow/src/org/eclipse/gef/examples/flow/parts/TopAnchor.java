@@ -20,15 +20,17 @@ import org.eclipse.draw2d.geometry.Rectangle;
 class TopAnchor extends AbstractConnectionAnchor {
 
 	private final int offset;
+	private final int inset;
 
-	TopAnchor(IFigure source, int offset) {
+	TopAnchor(IFigure source, int offset, int inset) {
 		super(source);
 		this.offset = offset;
+		this.inset = inset;
 	}
 
 	@Override
 	public Point getLocation(Point reference) {
-		Rectangle r = getOwner().getBounds().getCopy();
+		Rectangle r = getOwner().getBounds().getShrinked(inset, inset);
 		getOwner().translateToAbsolute(r);
 		int off = offset;
 		if (off == -1) {

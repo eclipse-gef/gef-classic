@@ -15,7 +15,6 @@ package org.eclipse.gef.examples.flow.parts;
 import org.eclipse.draw2d.IFigure;
 
 import org.eclipse.gef.examples.flow.figures.ParallelActivityFigure;
-import org.eclipse.gef.examples.flow.figures.SubgraphFigure;
 
 /**
  * @author hudsonr
@@ -27,16 +26,6 @@ public class ParallelActivityPart extends StructuredActivityPart {
 		IFigure activity = new ParallelActivityFigure();
 		activity.addLayoutListener(LayoutAnimator.getDefault());
 		return activity;
-	}
-
-	/**
-	 * @see org.eclipse.gef.EditPart#setSelected(int)
-	 */
-	@Override
-	public void setSelected(int value) {
-		super.setSelected(value);
-		SubgraphFigure sf = (SubgraphFigure) getFigure();
-		sf.setSelected(value != SELECTED_NONE);
 	}
 
 }

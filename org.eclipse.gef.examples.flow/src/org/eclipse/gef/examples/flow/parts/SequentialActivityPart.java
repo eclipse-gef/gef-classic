@@ -62,7 +62,8 @@ public class SequentialActivityPart extends StructuredActivityPart {
 	 */
 	@Override
 	int getAnchorOffset() {
-		return 15;
+		// the middle of the start and end pills
+		return 24;
 	}
 
 }

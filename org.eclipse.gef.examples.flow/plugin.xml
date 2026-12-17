@@ -44,5 +44,28 @@
          </selection>
       </wizard>
    </extension>
+   <extension
+         point="org.eclipse.ui.themes">
+      <themeElementCategory
+            id="org.eclipse.gef.examples.flow.colors"
+            label="%ColorCategory">
+         <description>
+            %ColorCategory-Description
+         </description>
+      </themeElementCategory>
+      <colorDefinition
+            id="org.eclipse.gef.examples.flow.background"
+            categoryId="org.eclipse.gef.examples.flow.colors"
+            label="%Color-Background"
+            value="246,247,249">
+      </colorDefinition>
+   </extension>
+   <extension
+         point="org.eclipse.e4.ui.css.swt.theme">
+      <stylesheet
+            uri="css/flow_dark.css">
+         <themeid refid="org.eclipse.e4.ui.css.theme.e4_dark"/>
+      </stylesheet>
+   </extension>
 
 </plugin>

@@ -12,67 +12,43 @@
  *******************************************************************************/
 package org.eclipse.gef.examples.flow.policies;
 
-import org.eclipse.swt.graphics.Color;
-
-import org.eclipse.draw2d.IFigure;
-
 import org.eclipse.gef.EditPart;
 import org.eclipse.gef.Request;
 import org.eclipse.gef.RequestConstants;
 import org.eclipse.gef.editpolicies.GraphicalEditPolicy;
 
+import org.eclipse.gef.examples.flow.figures.SubgraphFigure;
+
 /**
+ * Highlights a structured activity while something is dropped into it.
+ *
  * @author Daniel Lee
  */
 public class ActivityContainerHighlightEditPolicy extends GraphicalEditPolicy {
 
-	private Color revertColor;
-	private static Color highLightColor = new Color(200, 200, 240);
-
-	/**
-	 * @see org.eclipse.gef.EditPolicy#eraseTargetFeedback(org.eclipse.gef.Request)
-	 */
 	@Override
 	public void eraseTargetFeedback(Request request) {
-		if (revertColor != null) {
-			setContainerBackground(revertColor);
-			revertColor = null;
-		}
+		setHighlighted(false);
 	}
 
-	private Color getContainerBackground() {
-		return getContainerFigure().getBackgroundColor();
-	}
-
-	private IFigure getContainerFigure() {
-		return getHost().getFigure();
-	}
-
-	/**
-	 * @see org.eclipse.gef.EditPolicy#getTargetEditPart(org.eclipse.gef.Request)
-	 */
 	@Override
 	public EditPart getTargetEditPart(Request request) {
 		return request.getType().equals(RequestConstants.REQ_SELECTION_HOVER) ? getHost() : null;
 	}
 
-	private void setContainerBackground(Color c) {
-		getContainerFigure().setBackgroundColor(c);
-	}
-
-	/**
-	 * Changes the background color of the container to the highlight color
-	 */
-	protected void showHighlight() {
-		if (revertColor == null) {
-			revertColor = getContainerBackground();
-			setContainerBackground(highLightColor);
+	private void setHighlighted(boolean highlighted) {
+		if (getHostFigure() instanceof SubgraphFigure figure) {
+			figure.setHighlighted(highlighted);
 		}
 	}
 
 	/**
-	 * @see org.eclipse.gef.EditPolicy#showTargetFeedback(org.eclipse.gef.Request)
+	 * Shows the container as drop target.
 	 */
+	protected void showHighlight() {
+		setHighlighted(true);
+	}
+
 	@Override
 	public void showTargetFeedback(Request request) {
 		if (request.getType().equals(RequestConstants.REQ_CREATE)
@@ -80,5 +56,4 @@ public class ActivityContainerHighlightEditPolicy extends GraphicalEditPolicy {
 			showHighlight();
 		}
 	}
-
 }

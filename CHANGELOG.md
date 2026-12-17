@@ -12,6 +12,9 @@
 
 - New theming example view (`org.eclipse.gef.examples.theming`) to try out
   the colors of GEF and the platform in light and dark themes.
+- The flow example (`org.eclipse.gef.examples.flow`) got a modern look with
+  rounded shapes, new SVG icons and colors that follow a switch between the
+  light and dark theme.
 
 ## Zest
 
