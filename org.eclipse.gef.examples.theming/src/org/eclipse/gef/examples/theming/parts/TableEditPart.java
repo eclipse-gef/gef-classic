@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import org.eclipse.swt.graphics.Font;
+import org.eclipse.swt.graphics.Image;
 
 import org.eclipse.jface.resource.ColorRegistry;
 
@@ -47,9 +48,13 @@ public class TableEditPart extends AbstractGraphicalEditPart implements NodeEdit
 	private static final String COLOR_PREFIX = "org.eclipse.gef.examples.theming."; //$NON-NLS-1$
 
 	private final Font headerFont;
+	private final Font badgeFont;
+	private final Image tableIcon;
 
-	TableEditPart(Font headerFont) {
+	TableEditPart(Font headerFont, Font badgeFont, Image tableIcon) {
 		this.headerFont = headerFont;
+		this.badgeFont = badgeFont;
+		this.tableIcon = tableIcon;
 	}
 
 	@Override
@@ -86,7 +91,7 @@ public class TableEditPart extends AbstractGraphicalEditPart implements NodeEdit
 
 	@Override
 	protected IFigure createFigure() {
-		return new TableFigure(getModel(), headerFont);
+		return new TableFigure(getModel(), headerFont, badgeFont, tableIcon);
 	}
 
 	@Override
