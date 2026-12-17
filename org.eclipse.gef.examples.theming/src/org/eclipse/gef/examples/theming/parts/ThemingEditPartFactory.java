@@ -14,6 +14,7 @@
 package org.eclipse.gef.examples.theming.parts;
 
 import org.eclipse.swt.graphics.Font;
+import org.eclipse.swt.graphics.Image;
 
 import org.eclipse.gef.EditPart;
 import org.eclipse.gef.EditPartFactory;
@@ -26,9 +27,13 @@ import org.eclipse.gef.examples.theming.model.TableNode;
 public class ThemingEditPartFactory implements EditPartFactory {
 
 	private final Font headerFont;
+	private final Font badgeFont;
+	private final Image tableIcon;
 
-	public ThemingEditPartFactory(Font headerFont) {
+	public ThemingEditPartFactory(Font headerFont, Font badgeFont, Image tableIcon) {
 		this.headerFont = headerFont;
+		this.badgeFont = badgeFont;
+		this.tableIcon = tableIcon;
 	}
 
 	@Override
@@ -43,7 +48,7 @@ public class ThemingEditPartFactory implements EditPartFactory {
 			return new DiagramEditPart();
 		}
 		if (model instanceof TableNode) {
-			return new TableEditPart(headerFont);
+			return new TableEditPart(headerFont, badgeFont, tableIcon);
 		}
 		if (model instanceof ForeignKey) {
 			return new ForeignKeyEditPart();

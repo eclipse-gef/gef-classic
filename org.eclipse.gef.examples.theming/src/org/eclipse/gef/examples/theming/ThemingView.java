@@ -19,6 +19,7 @@ import java.util.Map;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.graphics.Font;
 import org.eclipse.swt.graphics.FontData;
+import org.eclipse.swt.graphics.Image;
 import org.eclipse.swt.widgets.Composite;
 
 import org.eclipse.core.runtime.preferences.InstanceScope;
@@ -27,6 +28,8 @@ import org.eclipse.jface.action.Action;
 import org.eclipse.jface.action.IMenuManager;
 import org.eclipse.jface.action.IToolBarManager;
 import org.eclipse.jface.action.Separator;
+import org.eclipse.jface.resource.ImageDescriptor;
+import org.eclipse.jface.resource.ResourceLocator;
 import org.eclipse.jface.util.IPropertyChangeListener;
 
 import org.eclipse.ui.IActionBars;
@@ -86,11 +89,15 @@ public class ThemingView extends ViewPart {
 	private final IPropertyChangeListener themeListener = event -> refreshTables();
 	private GraphicalViewer viewer;
 	private Font headerFont;
+	private Font badgeFont;
+	private Image tableIcon;
 
 	@Override
 	public void createPartControl(Composite parent) {
 		FontData data = parent.getFont().getFontData()[0];
 		headerFont = new Font(parent.getDisplay(), data.getName(), data.getHeight(), SWT.BOLD);
+		badgeFont = new Font(parent.getDisplay(), data.getName(), Math.max(data.getHeight() - 3, 7), SWT.BOLD);
+		tableIcon = icon("table.svg").createImage(); //$NON-NLS-1$
 
 		editDomain.setPaletteRoot(createPaletteRoot());
 		FlyoutPaletteComposite palette = new FlyoutPaletteComposite(parent, SWT.NONE, getSite().getPage(),
@@ -111,7 +118,7 @@ public class ThemingView extends ViewPart {
 		viewer.setRootEditPart(rootEditPart);
 		((ConnectionLayer) rootEditPart.getLayer(LayerConstants.CONNECTION_LAYER))
 				.setConnectionRouter(new ManhattanConnectionRouter());
-		viewer.setEditPartFactory(new ThemingEditPartFactory(headerFont));
+		viewer.setEditPartFactory(new ThemingEditPartFactory(headerFont, badgeFont, tableIcon));
 		viewer.setContents(new SchemaDiagram());
 		viewer.setProperty(MouseWheelHandler.KeyGenerator.getKey(SWT.MOD1), MouseWheelZoomHandler.SINGLETON);
 		viewer.setKeyHandler(new GraphicalViewerKeyHandler(viewer).setParent(new KeyHandler()));
@@ -151,6 +158,7 @@ public class ThemingView extends ViewPart {
 				autoLayout();
 			}
 		};
+		layout.setImageDescriptor(icon("layout.svg")); //$NON-NLS-1$
 
 		IActionBars bars = getViewSite().getActionBars();
 		bars.setGlobalActionHandler(ActionFactory.UNDO.getId(), undo);
@@ -170,6 +178,11 @@ public class ThemingView extends ViewPart {
 	private static Action withoutCommand(Action action) {
 		action.setActionDefinitionId(null);
 		return action;
+	}
+
+	private static ImageDescriptor icon(String name) {
+		return ResourceLocator.imageDescriptorFromBundle(ThemingView.class, "icons/" + name) //$NON-NLS-1$
+				.orElseGet(ImageDescriptor::getMissingImageDescriptor);
 	}
 
 	private void autoLayout() {
@@ -217,6 +230,8 @@ public class ThemingView extends ViewPart {
 		super.dispose();
 		if (headerFont != null) {
 			headerFont.dispose();
+			badgeFont.dispose();
+			tableIcon.dispose();
 		}
 	}
 }
