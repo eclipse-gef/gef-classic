@@ -135,6 +135,17 @@ public class ImagePrintFigureOperation {
 	}
 
 	/**
+	 * Returns the Graphics instance used to create the image. The default is a new
+	 * SWTGraphics instance.
+	 *
+	 * @param gc The GC with which to create the Graphics instance
+	 */
+	@SuppressWarnings("static-method")
+	protected Graphics createGraphics(GC gc) {
+		return new SWTGraphics(gc);
+	}
+
+	/**
 	 * Sets the print job into motion.
 	 */
 	public Image run() {
@@ -195,7 +206,7 @@ public class ImagePrintFigureOperation {
 			image.getImageData(100);
 		}
 
-		SWTGraphics graphics = new SWTGraphics(gc);
+		Graphics graphics = createGraphics(gc);
 		if (isDraw2DAutoScalingEnabled()) {
 			graphics.scale(scale);
 		}
