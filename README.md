@@ -5,6 +5,8 @@ This repository contains the code base of the [Eclipse Graphical Editing Framewo
  - [Draw2d 3.x](https://github.com/eclipse-gef/gef-classic/wiki/Draw2D) 
  - [Zest 2.x](https://github.com/eclipse-gef/gef-classic/wiki/Zest)
  
+![The Theming, Flow and Shapes examples of GEF Classic following the switch between the Dark and Light themes](docs/images/gef-classic-demo.webp)
+
 The code base of the GEF components implemented in JavaFX is located in the [eclipse-gef/gef](https://github.com/eclipse-gef/gef) repository instead.
 
 # Requirements:
