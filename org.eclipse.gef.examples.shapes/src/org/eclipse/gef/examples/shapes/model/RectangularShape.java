@@ -25,7 +25,7 @@ import org.eclipse.gef.examples.shapes.ShapesExampleMessages;
  */
 public class RectangularShape extends Shape {
 	/** A 16x16 pictogram of a rectangular shape. */
-	private static final Image RECTANGLE_ICON = createImage("icons/rectangle16.gif"); //$NON-NLS-1$
+	private static final Image RECTANGLE_ICON = createImage("icons/rectangle16.svg"); //$NON-NLS-1$
 
 	private static final long serialVersionUID = 1;
 

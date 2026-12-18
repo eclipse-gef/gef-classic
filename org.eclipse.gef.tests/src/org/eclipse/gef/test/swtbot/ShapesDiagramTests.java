@@ -26,6 +26,7 @@ import org.eclipse.draw2d.PositionConstants;
 import org.eclipse.draw2d.geometry.Dimension;
 
 import org.eclipse.gef.GraphicalEditPart;
+import org.eclipse.gef.SnapToGrid;
 
 import org.junit.jupiter.api.Test;
 
@@ -47,6 +48,8 @@ public class ShapesDiagramTests extends AbstractSWTBotEditorTests {
 		assertEquals(editParts.size(), 1);
 		SWTBotGefEditPart editPart = editParts.get(0);
 
+		// the grid would snap the dragged corner away from the requested size
+		editPart.part().getViewer().setProperty(SnapToGrid.PROPERTY_GRID_ENABLED, Boolean.FALSE);
 		IFigure figure = ((GraphicalEditPart) editPart.part()).getFigure();
 		assertNotEquals(figure.getSize(), new Dimension(200, 200));
 

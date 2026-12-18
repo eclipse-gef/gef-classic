@@ -16,13 +16,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.List;
 
-import org.eclipse.draw2d.ChopboxAnchor;
-import org.eclipse.draw2d.ColorConstants;
 import org.eclipse.draw2d.ConnectionAnchor;
-import org.eclipse.draw2d.Ellipse;
-import org.eclipse.draw2d.EllipseAnchor;
 import org.eclipse.draw2d.IFigure;
-import org.eclipse.draw2d.RectangleFigure;
 import org.eclipse.draw2d.geometry.Rectangle;
 
 import org.eclipse.gef.ConnectionEditPart;
@@ -141,29 +136,17 @@ class ShapeEditPart extends AbstractGraphicalEditPart implements PropertyChangeL
 		});
 	}
 
-	/*
-	 * (non-Javadoc)
-	 *
-	 * @see org.eclipse.gef.editparts.AbstractGraphicalEditPart#createFigure()
-	 */
-	@Override
-	protected IFigure createFigure() {
-		IFigure f = createFigureForModel();
-		f.setOpaque(true); // non-transparent figure
-		f.setBackgroundColor(ColorConstants.green);
-		return f;
-	}
-
 	/**
 	 * Return a IFigure depending on the instance of the current model element. This
 	 * allows this EditPart to be used for both sublasses of Shape.
 	 */
-	private IFigure createFigureForModel() {
+	@Override
+	protected IFigure createFigure() {
 		if (getModel() instanceof EllipticalShape) {
-			return new Ellipse();
+			return new ShapeFigure(true, "ellipse"); //$NON-NLS-1$
 		}
 		if (getModel() instanceof RectangularShape) {
-			return new RectangleFigure();
+			return new ShapeFigure(false, "rectangle"); //$NON-NLS-1$
 		}
 		// if Shapes gets extended the conditions above must be updated
 		throw new IllegalArgumentException();
@@ -188,14 +171,7 @@ class ShapeEditPart extends AbstractGraphicalEditPart implements PropertyChangeL
 
 	protected ConnectionAnchor getConnectionAnchor() {
 		if (anchor == null) {
-			if (getModel() instanceof EllipticalShape) {
-				anchor = new EllipseAnchor(getFigure());
-			} else if (getModel() instanceof RectangularShape) {
-				anchor = new ChopboxAnchor(getFigure());
-			} else {
-				// if Shapes gets extended the conditions above must be updated
-				throw new IllegalArgumentException("unexpected model"); //$NON-NLS-1$
-			}
+			anchor = ((ShapeFigure) getFigure()).createAnchor();
 		}
 		return anchor;
 	}

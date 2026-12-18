@@ -15,6 +15,8 @@ package org.eclipse.gef.examples.shapes.parts;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
+import org.eclipse.swt.SWT;
+
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.PolygonDecoration;
 import org.eclipse.draw2d.PolylineConnection;
@@ -77,10 +79,11 @@ class ConnectionEditPart extends AbstractConnectionEditPart implements PropertyC
 	 */
 	@Override
 	protected IFigure createFigure() {
-		PolylineConnection connection = (PolylineConnection) super.createFigure();
-		connection.setTargetDecoration(new PolygonDecoration()); // arrow at
-																	// target
-																	// endpoint
+		PolylineConnection connection = new ThemedConnection();
+		PolygonDecoration arrow = new PolygonDecoration();
+		arrow.setScale(10, 5);
+		arrow.setAntialias(SWT.ON);
+		connection.setTargetDecoration(arrow);
 		connection.setLineStyle(getModel().getLineStyle()); // line
 															// drawing
 															// style

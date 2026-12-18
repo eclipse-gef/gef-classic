@@ -20,6 +20,8 @@ import java.io.ObjectOutputStream;
 import java.io.OutputStream;
 import java.lang.reflect.InvocationTargetException;
 
+import org.eclipse.swt.SWT;
+import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.widgets.Shell;
@@ -30,12 +32,14 @@ import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IPath;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.jface.dialogs.ProgressMonitorDialog;
+import org.eclipse.jface.util.IPropertyChangeListener;
 import org.eclipse.jface.util.TransferDragSourceListener;
 import org.eclipse.jface.util.TransferDropTargetListener;
 import org.eclipse.ui.IActionBars;
 import org.eclipse.ui.IEditorInput;
 import org.eclipse.ui.IEditorPart;
 import org.eclipse.ui.IFileEditorInput;
+import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.actions.ActionFactory;
 import org.eclipse.ui.actions.WorkspaceModifyOperation;
 import org.eclipse.ui.dialogs.SaveAsDialog;
@@ -43,13 +47,21 @@ import org.eclipse.ui.part.FileEditorInput;
 import org.eclipse.ui.part.IPageSite;
 import org.eclipse.ui.views.contentoutline.IContentOutlinePage;
 
+import org.eclipse.draw2d.ColorProvider;
+import org.eclipse.draw2d.geometry.Dimension;
+
 import org.eclipse.gef.ContextMenuProvider;
 import org.eclipse.gef.DefaultEditDomain;
 import org.eclipse.gef.EditPartViewer;
 import org.eclipse.gef.GraphicalViewer;
+import org.eclipse.gef.LayerConstants;
+import org.eclipse.gef.MouseWheelHandler;
+import org.eclipse.gef.MouseWheelZoomHandler;
+import org.eclipse.gef.SnapToGrid;
 import org.eclipse.gef.commands.CommandStackEvent;
 import org.eclipse.gef.dnd.TemplateTransferDragSourceListener;
 import org.eclipse.gef.dnd.TemplateTransferDropTargetListener;
+import org.eclipse.gef.editparts.LayerManager;
 import org.eclipse.gef.editparts.ScalableFreeformRootEditPart;
 import org.eclipse.gef.palette.PaletteRoot;
 import org.eclipse.gef.requests.CreationFactory;
@@ -80,6 +92,8 @@ public class ShapesEditor extends GraphicalEditorWithFlyoutPalette {
 	/** Palette component, holding the tools and shapes. */
 	private static PaletteRoot PALETTE_MODEL;
 
+	private final IPropertyChangeListener themeListener = event -> applyThemeColors();
+
 	/** Create a new ShapesEditor instance. This is called by the Workspace. */
 	public ShapesEditor() {
 		setEditDomain(new DefaultEditDomain(this));
@@ -104,6 +118,10 @@ public class ShapesEditor extends GraphicalEditorWithFlyoutPalette {
 		viewer.setEditPartFactory(new ShapesEditPartFactory());
 		viewer.setRootEditPart(new ScalableFreeformRootEditPart());
 		viewer.setKeyHandler(new GraphicalViewerKeyHandler(viewer));
+		viewer.setProperty(MouseWheelHandler.KeyGenerator.getKey(SWT.MOD1), MouseWheelZoomHandler.SINGLETON);
+		viewer.setProperty(SnapToGrid.PROPERTY_GRID_VISIBLE, Boolean.TRUE);
+		viewer.setProperty(SnapToGrid.PROPERTY_GRID_ENABLED, Boolean.TRUE);
+		viewer.setProperty(SnapToGrid.PROPERTY_GRID_SPACING, new Dimension(24, 24));
 
 		// configure the context menu provider
 		ContextMenuProvider cmProvider = new ShapesEditorContextMenuProvider(viewer, getActionRegistry());
@@ -300,6 +318,34 @@ public class ShapesEditor extends GraphicalEditorWithFlyoutPalette {
 
 		// listen for dropped parts
 		viewer.addDropTargetListener(createTransferDropTargetListener());
+		PlatformUI.getWorkbench().getThemeManager().addPropertyChangeListener(themeListener);
+		applyThemeColors();
+	}
+
+	private void applyThemeColors() {
+		Control control = getGraphicalViewer().getControl();
+		// deferred, as the theme changes one color at a time
+		control.getDisplay().asyncExec(() -> {
+			if (control.isDisposed()) {
+				return;
+			}
+			ColorProvider colors = ColorProvider.SystemColorFactory.getColorProvider();
+			Color background = colors.getListBackground();
+			Color foreground = colors.getListForeground();
+			control.setBackground(background);
+			// a faint grid, so that it guides without competing with the shapes
+			((LayerManager) getGraphicalViewer().getRootEditPart()).getLayer(LayerConstants.GRID_LAYER)
+					.setForegroundColor(new Color((background.getRed() * 9 + foreground.getRed()) / 10,
+							(background.getGreen() * 9 + foreground.getGreen()) / 10,
+							(background.getBlue() * 9 + foreground.getBlue()) / 10));
+			control.redraw();
+		});
+	}
+
+	@Override
+	public void dispose() {
+		PlatformUI.getWorkbench().getThemeManager().removePropertyChangeListener(themeListener);
+		super.dispose();
 	}
 
 	/*

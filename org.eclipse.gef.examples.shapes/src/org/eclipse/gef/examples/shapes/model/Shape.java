@@ -24,6 +24,7 @@ import org.eclipse.ui.views.properties.TextPropertyDescriptor;
 
 import org.eclipse.draw2d.geometry.Dimension;
 import org.eclipse.draw2d.geometry.Point;
+import org.eclipse.draw2d.internal.ImageUtils;
 
 import org.eclipse.gef.examples.shapes.ShapesExampleMessages;
 import org.eclipse.gef.examples.shapes.ShapesPlugin;
@@ -109,7 +110,7 @@ public abstract class Shape extends ModelElement {
 	} // static
 
 	protected static Image createImage(String name) {
-		return ImageDescriptor.createFromFile(ShapesPlugin.class, name).createImage();
+		return ImageDescriptor.createFromFile(ShapesPlugin.class, ImageUtils.getEffectiveFileName(name)).createImage();
 	}
 
 	/** Location of this shape. */
