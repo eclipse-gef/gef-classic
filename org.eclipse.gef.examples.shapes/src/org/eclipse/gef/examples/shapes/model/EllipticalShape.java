@@ -26,7 +26,7 @@ import org.eclipse.gef.examples.shapes.ShapesExampleMessages;
 public class EllipticalShape extends Shape {
 
 	/** A 16x16 pictogram of an elliptical shape. */
-	private static final Image ELLIPSE_ICON = createImage("icons/ellipse16.gif"); //$NON-NLS-1$
+	private static final Image ELLIPSE_ICON = createImage("icons/ellipse16.svg"); //$NON-NLS-1$
 
 	private static final long serialVersionUID = 1;
 

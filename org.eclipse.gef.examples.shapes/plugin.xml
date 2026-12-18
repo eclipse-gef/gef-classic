@@ -5,7 +5,7 @@
      <extension point="org.eclipse.ui.editors">
       <editor name="GEF Shapes Example"
               extensions="shapes"
-              icon="shapes.gif"
+              icon="shapes.png"
               default="true"
               class="org.eclipse.gef.examples.shapes.ShapesEditor"
               contributorClass="org.eclipse.gef.examples.shapes.ShapesEditorActionBarContributor"
@@ -17,11 +17,55 @@
                 parentCategory="org.eclipse.ui.Examples"
                 id="org.eclipse.gef.examples"/>
       <wizard name="Shapes Diagram"
-              icon="shapes.gif"
+              icon="shapes.png"
               category="org.eclipse.ui.Examples/org.eclipse.gef.examples"
               class="org.eclipse.gef.examples.shapes.ShapesCreationWizard"
               id="org.eclipse.gef.examples.shapes.ShapesCreationWizard">
          <selection class="org.eclipse.core.resources.IResource"/>
       </wizard>
+   </extension>
+   <extension
+         point="org.eclipse.ui.themes">
+      <themeElementCategory
+            id="org.eclipse.gef.examples.shapes.colors"
+            label="%ColorCategory">
+      </themeElementCategory>
+      <colorDefinition
+            id="org.eclipse.gef.examples.shapes.rectangleFill"
+            categoryId="org.eclipse.gef.examples.shapes.colors"
+            label="%Color-rectangleFill"
+            value="79,70,229">
+      </colorDefinition>
+      <colorDefinition
+            id="org.eclipse.gef.examples.shapes.rectangleOutline"
+            categoryId="org.eclipse.gef.examples.shapes.colors"
+            label="%Color-rectangleOutline"
+            value="67,56,202">
+      </colorDefinition>
+      <colorDefinition
+            id="org.eclipse.gef.examples.shapes.ellipseFill"
+            categoryId="org.eclipse.gef.examples.shapes.colors"
+            label="%Color-ellipseFill"
+            value="13,148,136">
+      </colorDefinition>
+      <colorDefinition
+            id="org.eclipse.gef.examples.shapes.ellipseOutline"
+            categoryId="org.eclipse.gef.examples.shapes.colors"
+            label="%Color-ellipseOutline"
+            value="15,118,110">
+      </colorDefinition>
+      <colorDefinition
+            id="org.eclipse.gef.examples.shapes.connection"
+            categoryId="org.eclipse.gef.examples.shapes.colors"
+            label="%Color-connection"
+            value="100,116,139">
+      </colorDefinition>
+   </extension>
+   <extension
+         point="org.eclipse.e4.ui.css.swt.theme">
+      <stylesheet
+            uri="css/dark.css">
+         <themeid refid="org.eclipse.e4.ui.css.theme.e4_dark"/>
+      </stylesheet>
    </extension>
 </plugin>

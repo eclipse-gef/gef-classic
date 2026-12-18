@@ -14,6 +14,8 @@ package org.eclipse.gef.examples.shapes;
 
 import org.eclipse.jface.resource.ImageDescriptor;
 
+import org.eclipse.draw2d.internal.ImageUtils;
+
 import org.eclipse.gef.palette.CombinedTemplateCreationEntry;
 import org.eclipse.gef.palette.ConnectionCreationToolEntry;
 import org.eclipse.gef.palette.MarqueeToolEntry;
@@ -44,14 +46,14 @@ final class ShapesEditorPaletteFactory {
 
 		CombinedTemplateCreationEntry component = new CombinedTemplateCreationEntry(ShapesExampleMessages.ShapesEditorPaletteFactory_Ellipse,
 				ShapesExampleMessages.ShapesEditorPaletteFactory_CreateEllipticalShape, EllipticalShape.class, new SimpleFactory<>(EllipticalShape.class),
-				ImageDescriptor.createFromFile(ShapesPlugin.class, "icons/ellipse16.gif"), //$NON-NLS-1$
-				ImageDescriptor.createFromFile(ShapesPlugin.class, "icons/ellipse24.gif")); //$NON-NLS-1$
+				ImageDescriptor.createFromFile(ShapesPlugin.class, ImageUtils.getEffectiveFileName("icons/ellipse16.svg")), //$NON-NLS-1$
+				ImageDescriptor.createFromFile(ShapesPlugin.class, ImageUtils.getEffectiveFileName("icons/ellipse24.svg"))); //$NON-NLS-1$
 		componentsDrawer.add(component);
 
 		component = new CombinedTemplateCreationEntry(ShapesExampleMessages.ShapesEditorPaletteFactory_Rectangle, ShapesExampleMessages.ShapesEditorPaletteFactory_CreateRectangularShape, RectangularShape.class,
 				new SimpleFactory<>(RectangularShape.class),
-				ImageDescriptor.createFromFile(ShapesPlugin.class, "icons/rectangle16.gif"), //$NON-NLS-1$
-				ImageDescriptor.createFromFile(ShapesPlugin.class, "icons/rectangle24.gif")); //$NON-NLS-1$
+				ImageDescriptor.createFromFile(ShapesPlugin.class, ImageUtils.getEffectiveFileName("icons/rectangle16.svg")), //$NON-NLS-1$
+				ImageDescriptor.createFromFile(ShapesPlugin.class, ImageUtils.getEffectiveFileName("icons/rectangle24.svg"))); //$NON-NLS-1$
 		componentsDrawer.add(component);
 
 		return componentsDrawer;
@@ -96,8 +98,8 @@ final class ShapesEditorPaletteFactory {
 					public Object getObjectType() {
 						return Connection.SOLID_CONNECTION;
 					}
-				}, ImageDescriptor.createFromFile(ShapesPlugin.class, "icons/connection_s16.gif"), //$NON-NLS-1$
-				ImageDescriptor.createFromFile(ShapesPlugin.class, "icons/connection_s24.gif")); //$NON-NLS-1$
+				}, ImageDescriptor.createFromFile(ShapesPlugin.class, ImageUtils.getEffectiveFileName("icons/connection_s16.svg")), //$NON-NLS-1$
+				ImageDescriptor.createFromFile(ShapesPlugin.class, ImageUtils.getEffectiveFileName("icons/connection_s24.svg"))); //$NON-NLS-1$
 		toolbar.add(tool);
 
 		// Add (dashed-line) connection tool
@@ -114,8 +116,8 @@ final class ShapesEditorPaletteFactory {
 					public Object getObjectType() {
 						return Connection.DASHED_CONNECTION;
 					}
-				}, ImageDescriptor.createFromFile(ShapesPlugin.class, "icons/connection_d16.gif"), //$NON-NLS-1$
-				ImageDescriptor.createFromFile(ShapesPlugin.class, "icons/connection_d24.gif")); //$NON-NLS-1$
+				}, ImageDescriptor.createFromFile(ShapesPlugin.class, ImageUtils.getEffectiveFileName("icons/connection_d16.svg")), //$NON-NLS-1$
+				ImageDescriptor.createFromFile(ShapesPlugin.class, ImageUtils.getEffectiveFileName("icons/connection_d24.svg"))); //$NON-NLS-1$
 		toolbar.add(tool);
 
 		return toolbar;
