@@ -18,7 +18,6 @@ import org.eclipse.gef.Request;
 import org.eclipse.gef.commands.Command;
 import org.eclipse.gef.commands.CompoundCommand;
 import org.eclipse.gef.editpolicies.LayoutEditPolicy;
-import org.eclipse.gef.editpolicies.NonResizableEditPolicy;
 import org.eclipse.gef.requests.ChangeBoundsRequest;
 import org.eclipse.gef.requests.CreateRequest;
 
@@ -26,7 +25,6 @@ import org.eclipse.gef.examples.flow.model.Activity;
 import org.eclipse.gef.examples.flow.model.StructuredActivity;
 import org.eclipse.gef.examples.flow.model.commands.AddCommand;
 import org.eclipse.gef.examples.flow.model.commands.CreateCommand;
-import org.eclipse.gef.examples.flow.parts.SimpleActivityPart;
 
 /**
  * @author Daniel Lee
@@ -46,10 +44,7 @@ public class StructuredActivityLayoutEditPolicy extends LayoutEditPolicy {
 	 */
 	@Override
 	protected EditPolicy createChildEditPolicy(EditPart child) {
-		if (child instanceof SimpleActivityPart) {
-			return new SimpleActivitySelectionEditPolicy();
-		}
-		return new NonResizableEditPolicy();
+		return new ActivitySelectionEditPolicy();
 	}
 
 	@Override

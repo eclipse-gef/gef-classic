@@ -120,6 +120,11 @@ public abstract class StructuredActivityPart extends ActivityPart implements Nod
 	}
 
 	@Override
+	int getAnchorInset() {
+		return 0;
+	}
+
+	@Override
 	public IFigure getContentPane() {
 		if (getFigure() instanceof SubgraphFigure sgFig) {
 			return sgFig.getContents();
