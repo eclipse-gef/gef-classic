@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16">
+  <defs>
+    <linearGradient id="indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8ef7"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd1bf"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+  </defs>
+  <ellipse cx="8" cy="8" rx="6.5" ry="5" fill="url(#teal)" stroke="#0f766e"/>
+</svg>

@@ -16,6 +16,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.List;
 
+import org.eclipse.swt.SWT;
+
 import org.eclipse.draw2d.ConnectionLayer;
 import org.eclipse.draw2d.Figure;
 import org.eclipse.draw2d.FreeformLayer;
@@ -28,6 +30,8 @@ import org.eclipse.draw2d.geometry.Rectangle;
 import org.eclipse.gef.EditPart;
 import org.eclipse.gef.EditPolicy;
 import org.eclipse.gef.LayerConstants;
+import org.eclipse.gef.SnapToGrid;
+import org.eclipse.gef.SnapToHelper;
 import org.eclipse.gef.commands.Command;
 import org.eclipse.gef.editparts.AbstractGraphicalEditPart;
 import org.eclipse.gef.editpolicies.RootComponentEditPolicy;
@@ -58,6 +62,15 @@ import org.eclipse.gef.examples.shapes.model.commands.ShapeSetConstraintCommand;
  * @author Elias Volanakis
  */
 class DiagramEditPart extends AbstractGraphicalEditPart implements PropertyChangeListener {
+
+	@Override
+	public <T> T getAdapter(Class<T> adapter) {
+		if (adapter == SnapToHelper.class
+				&& Boolean.TRUE.equals(getViewer().getProperty(SnapToGrid.PROPERTY_GRID_ENABLED))) {
+			return adapter.cast(new SnapToGrid(this));
+		}
+		return super.getAdapter(adapter);
+	}
 
 	/**
 	 * Upon activation, attach to the model element as a property change listener.
@@ -99,6 +112,7 @@ class DiagramEditPart extends AbstractGraphicalEditPart implements PropertyChang
 		// Create the static router for the connection layer
 		ConnectionLayer connLayer = (ConnectionLayer) getLayer(LayerConstants.CONNECTION_LAYER);
 		connLayer.setConnectionRouter(new ShortestPathConnectionRouter(f));
+		connLayer.setAntialias(SWT.ON);
 
 		return f;
 	}
