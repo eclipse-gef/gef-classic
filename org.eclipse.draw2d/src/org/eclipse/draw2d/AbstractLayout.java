@@ -34,7 +34,10 @@ public abstract class AbstractLayout implements LayoutManager {
 	 * This method is now {@link #calculatePreferredSize(IFigure, int, int)}.
 	 *
 	 * @param container the figure
+	 * @deprecated Use {@link #calculatePreferredSize(IFigure, int, int)} instead.
+	 *             This method will be removed after the 2029-03 release.
 	 */
+	@Deprecated(since = "2027-03", forRemoval = true)
 	protected final void calculatePreferredSize(IFigure container) {
 	}
 
