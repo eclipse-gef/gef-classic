@@ -560,10 +560,15 @@ public class GraphContainer extends GraphNode implements IContainer2 {
 			layoutAlgorithm.setLayoutContext(layoutContext);
 		}
 
-		Animation.markBegin();
+		boolean animate = this.isExpanded;
+		if (animate) {
+			Animation.markBegin();
+		}
 		layoutAlgorithm.applyLayout(true);
 		layoutContext.flushChanges(false);
-		Animation.run(ANIMATION_TIME);
+		if (animate) {
+			Animation.run(ANIMATION_TIME);
+		}
 		getFigure().getUpdateManager().performUpdate();
 	}
 
