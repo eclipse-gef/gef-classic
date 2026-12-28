@@ -139,6 +139,7 @@ public class ImagePrintFigureOperation {
 	 * SWTGraphics instance.
 	 *
 	 * @param gc The GC with which to create the Graphics instance
+	 * @since 3.25
 	 */
 	@SuppressWarnings("static-method")
 	protected Graphics createGraphics(GC gc) {
