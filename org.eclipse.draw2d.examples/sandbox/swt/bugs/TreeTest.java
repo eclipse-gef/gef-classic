@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2005, 2023 IBM Corporation and others.
+ * Copyright (c) 2005, 2026 IBM Corporation and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -26,9 +26,6 @@ public class TreeTest {
 		Tree tree = new Tree(shell, SWT.NONE);
 		final TreeItem item1 = new TreeItem(tree, SWT.NONE);
 		item1.setText("Item 1"); //$NON-NLS-1$
-		item1.addDisposeListener(e -> {
-			boolean expanded = item1.getExpanded();
-		});
 		shell.open();
 		tree.removeAll();
 		Display display = Display.getDefault();
