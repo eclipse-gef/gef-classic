@@ -26,6 +26,7 @@ import org.eclipse.zest.core.widgets.GraphContainer;
 import org.eclipse.zest.core.widgets.GraphItem;
 import org.eclipse.zest.core.widgets.GraphNode;
 import org.eclipse.zest.core.widgets.ZestStyles;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.LayoutAlgorithm;
 import org.eclipse.zest.layouts.algorithms.CompositeLayoutAlgorithm;
 import org.eclipse.zest.layouts.algorithms.GridLayoutAlgorithm;
@@ -40,14 +41,14 @@ public class ContainerResizeGraphSnippet {
 
 	public static void createContainer(Graph g) {
 		GraphContainer a = new GraphContainer(g, SWT.NONE);
-		a.setText("SomeClass.java");
+		a.setText(Messages.ContainerResizeGraphSnippet_Container1);
 		a.setImage(classImage);
 		int r = (int) ((Math.random() * 3) + 1);
 		r = 2;
 		populateContainer(a, g, r, true);
 		for (int i = 0; i < 4; i++) {
 			GraphContainer b = new GraphContainer(g, SWT.NONE);
-			b.setText("SomeTestedClass.java");
+			b.setText(Messages.ContainerResizeGraphSnippet_Container2);
 			b.setImage(classImage);
 			r = (int) ((Math.random() * 3) + 1);
 			r = 2;
@@ -55,7 +56,7 @@ public class ContainerResizeGraphSnippet {
 			new GraphConnection(g, SWT.NONE, a, b);
 			for (int j = 0; j < 4; j++) {
 				GraphContainer c = new GraphContainer(g, SWT.NONE);
-				c.setText("DefaultAction.java");
+				c.setText(Messages.ContainerResizeGraphSnippet_Container3);
 				c.setImage(classImage);
 				r = (int) ((Math.random() * 3) + 1);
 				r = 2;
@@ -68,32 +69,32 @@ public class ContainerResizeGraphSnippet {
 	public static void populateContainer(GraphContainer c, Graph g, int number, boolean radial) {
 		GraphNode a = new GraphNode(c, SWT.NONE);
 		a.setNodeStyle(ZestStyles.NODES_FISHEYE | ZestStyles.NODES_HIDE_TEXT);
-		a.setText("SomeClass.java");
+		a.setText(Messages.ContainerResizeGraphSnippet_Node1);
 		a.setImage(classImage);
 		for (int i = 0; i < 4; i++) {
 			GraphNode b = new GraphNode(c, SWT.NONE);
 			b.setNodeStyle(ZestStyles.NODES_FISHEYE | ZestStyles.NODES_HIDE_TEXT);
-			b.setText("SomeNestedClass.java");
+			b.setText(Messages.ContainerResizeGraphSnippet_Node2);
 			b.setImage(classImage);
 			new GraphConnection(g, SWT.NONE, a, b);
 			for (int j = 0; j < 4; j++) {
 				GraphNode d = new GraphNode(c, SWT.NONE);
 				d.setNodeStyle(ZestStyles.NODES_FISHEYE | ZestStyles.NODES_HIDE_TEXT);
-				d.setText("DefaultAction.java");
+				d.setText(Messages.ContainerResizeGraphSnippet_Node3);
 				d.setImage(classImage);
 				new GraphConnection(g, SWT.NONE, b, d);
 				if (number > 2) {
 					for (int k = 0; k < 4; k++) {
 						GraphNode e = new GraphNode(c, SWT.NONE);
 						e.setNodeStyle(ZestStyles.NODES_FISHEYE | ZestStyles.NODES_HIDE_TEXT);
-						e.setText("LastAction(Hero).java");
+						e.setText(Messages.ContainerResizeGraphSnippet_Node4);
 						e.setImage(classImage);
 						new GraphConnection(g, SWT.NONE, d, e);
 						if (number > 3) {
 							for (int l = 0; l < 4; l++) {
 								GraphNode f = new GraphNode(c, SWT.NONE);
 								f.setNodeStyle(ZestStyles.NODES_FISHEYE | ZestStyles.NODES_HIDE_TEXT);
-								f.setText("LastAction(Hero).java");
+								f.setText(Messages.ContainerResizeGraphSnippet_Node5);
 								f.setImage(classImage);
 								new GraphConnection(g, SWT.NONE, e, f);
 							}
@@ -124,12 +125,12 @@ public class ContainerResizeGraphSnippet {
 		Display d = new Display();
 
 		image1 = new Image(Display.getDefault(),
-				ContainerResizeGraphSnippet.class.getResourceAsStream("package_obj.gif"));
+				ContainerResizeGraphSnippet.class.getResourceAsStream("package_obj.gif")); //$NON-NLS-1$
 		classImage = new Image(Display.getDefault(),
-				ContainerResizeGraphSnippet.class.getResourceAsStream("class_obj.gif"));
+				ContainerResizeGraphSnippet.class.getResourceAsStream("class_obj.gif")); //$NON-NLS-1$
 
 		Shell shell = new Shell(d);
-		shell.setText("GraphSnippet1");
+		shell.setText(Messages.ContainerResizeGraphSnippet_Title);
 		shell.setLayout(new FillLayout());
 		shell.setSize(500, 800);
 

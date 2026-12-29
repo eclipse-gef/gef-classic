@@ -39,7 +39,7 @@ public class SimpleGraphSnippet {
 	public static void main(String[] args) {
 		Display d = new Display();
 		Shell shell = new Shell(d);
-		shell.setText("GraphSnippet1");
+		shell.setText(Messages.SimpleGraphSnippet_Title);
 		shell.setLayout(new FillLayout());
 		shell.setSize(400, 400);
 

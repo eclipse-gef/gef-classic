@@ -22,6 +22,7 @@ import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphNode;
 import org.eclipse.zest.core.widgets.LayoutFilter;
 import org.eclipse.zest.core.widgets.ZestStyles;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.algorithms.TreeLayoutAlgorithm;
 
 import org.eclipse.draw2d.ColorConstants;
@@ -41,28 +42,28 @@ public class FilterGraphSnippet {
 	public static void main(String[] args) {
 		Display display = new Display();
 		Shell shell = new Shell(display);
-		shell.setText("GraphSnippet8");
+		shell.setText(Messages.FilterGraphSnippet_Title);
 		shell.setLayout(new FillLayout());
 		shell.setSize(400, 400);
 
 		final Graph graph = new Graph(shell, SWT.NONE);
 
 		GraphNode a = new GraphNode(graph, SWT.NONE);
-		a.setText("Root");
+		a.setText(Messages.Root);
 		GraphNode b = new GraphNode(graph, SWT.NONE);
-		b.setText("B");
+		b.setText(Messages.B);
 		GraphNode c = new GraphNode(graph, SWT.NONE);
-		c.setText("C");
+		c.setText(Messages.C);
 		GraphNode d = new GraphNode(graph, SWT.NONE);
-		d.setText("D");
+		d.setText(Messages.D);
 		GraphNode e = new GraphNode(graph, SWT.NONE);
-		e.setText("E");
+		e.setText(Messages.E);
 		GraphNode f = new GraphNode(graph, SWT.NONE);
-		f.setText("F");
+		f.setText(Messages.F);
 		GraphNode g = new GraphNode(graph, SWT.NONE);
-		g.setText("G");
+		g.setText(Messages.G);
 		GraphNode h = new GraphNode(graph, SWT.NONE);
-		h.setText("H");
+		h.setText(Messages.H);
 		GraphConnection connection = new GraphConnection(graph, ZestStyles.CONNECTIONS_DIRECTED, a, b);
 		connection.setData(Boolean.TRUE);
 		connection = new GraphConnection(graph, ZestStyles.CONNECTIONS_DIRECTED, a, c);

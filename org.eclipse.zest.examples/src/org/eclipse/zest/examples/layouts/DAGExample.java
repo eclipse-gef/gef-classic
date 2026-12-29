@@ -32,6 +32,7 @@ import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphItem;
 import org.eclipse.zest.core.widgets.GraphNode;
 import org.eclipse.zest.core.widgets.ZestStyles;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.LayoutAlgorithm;
 import org.eclipse.zest.layouts.algorithms.DirectedGraphLayoutAlgorithm;
 
@@ -43,7 +44,7 @@ public class DAGExample {
 		// Create the shell
 		Display d = new Display();
 		Shell shell = new Shell(d);
-		shell.setText("GraphSnippet1");
+		shell.setText(Messages.DAGExample_Title);
 		GridLayout gridLayout = new GridLayout();
 		gridLayout.numColumns = 10;
 		shell.setLayout(gridLayout);
@@ -63,19 +64,19 @@ public class DAGExample {
 		g.setExpandCollapseManager(new DAGExpandCollapseManager());
 
 		GraphNode root = new GraphNode(g, SWT.NONE);
-		root.setText("Root");
+		root.setText(Messages.Root);
 		GraphNode a = new GraphNode(g, SWT.NONE);
-		a.setText("A");
+		a.setText(Messages.A);
 		GraphNode b = new GraphNode(g, SWT.NONE);
-		b.setText("B");
+		b.setText(Messages.B);
 		GraphNode c = new GraphNode(g, SWT.NONE);
-		c.setText("C");
+		c.setText(Messages.C);
 		GraphNode e = new GraphNode(g, SWT.NONE);
-		e.setText("D");
+		e.setText(Messages.D);
 		GraphNode f = new GraphNode(g, SWT.NONE);
-		f.setText("E");
+		f.setText(Messages.E);
 		GraphNode h = new GraphNode(g, SWT.NONE);
-		h.setText("F");
+		h.setText(Messages.F);
 
 		new GraphConnection(g, ZestStyles.CONNECTIONS_DIRECTED, root, a);
 		new GraphConnection(g, ZestStyles.CONNECTIONS_DIRECTED, root, b);
@@ -90,17 +91,17 @@ public class DAGExample {
 		hookMenu(g);
 
 		final Button buttonTopDown = new Button(shell, SWT.FLAT);
-		buttonTopDown.setText("TOP_DOWN");
+		buttonTopDown.setText(Messages.TopDown);
 
 		final Button buttonBottomUp = new Button(shell, SWT.FLAT);
-		buttonBottomUp.setText("BOTTOM_UP");
+		buttonBottomUp.setText(Messages.BottomUp);
 		buttonBottomUp.setLayoutData(new GridData());
 
 		final Button buttonLeftRight = new Button(shell, SWT.FLAT);
-		buttonLeftRight.setText("LEFT_RIGHT");
+		buttonLeftRight.setText(Messages.LeftRight);
 
 		final Button buttonRightLeft = new Button(shell, SWT.FLAT);
-		buttonRightLeft.setText("RIGHT_LEFT");
+		buttonRightLeft.setText(Messages.RightLeft);
 
 		SelectionAdapter buttonListener = new SelectionAdapter() {
 			@Override
@@ -123,8 +124,7 @@ public class DAGExample {
 	}
 
 	private static void hookMenu(final Graph g) {
-		MenuManager menuMgr = new MenuManager("#PopupMenu");
-
+		MenuManager menuMgr = new MenuManager();
 		Action expandAction = new Action() {
 			@Override
 			public void run() {
@@ -135,7 +135,7 @@ public class DAGExample {
 				}
 			}
 		};
-		expandAction.setText("expand");
+		expandAction.setText(Messages.Expand);
 		menuMgr.add(expandAction);
 
 		Action collapseAction = new Action() {
@@ -148,7 +148,7 @@ public class DAGExample {
 				}
 			}
 		};
-		collapseAction.setText("collapse");
+		collapseAction.setText(Messages.Collapse);
 		menuMgr.add(collapseAction);
 
 		g.setMenu(menuMgr.createContextMenu(g));

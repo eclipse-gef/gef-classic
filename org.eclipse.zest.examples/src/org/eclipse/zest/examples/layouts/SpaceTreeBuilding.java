@@ -27,6 +27,7 @@ import org.eclipse.zest.core.widgets.Graph;
 import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphItem;
 import org.eclipse.zest.core.widgets.GraphNode;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.algorithms.SpaceTreeLayoutAlgorithm;
 
 /**
@@ -41,7 +42,7 @@ public class SpaceTreeBuilding {
 	public static void main(String[] args) {
 		Display d = new Display();
 		Shell shell = new Shell(d);
-		shell.setText("GraphSnippet1");
+		shell.setText(Messages.SpaceTreeBuilding_Title);
 		shell.setLayout(new FillLayout());
 		shell.setSize(400, 400);
 
@@ -57,7 +58,7 @@ public class SpaceTreeBuilding {
 
 		for (int i = 0; i < 20; i++) {
 			GraphNode graphNode = new GraphNode(g, SWT.NONE);
-			graphNode.setText("" + i);
+			graphNode.setText(Integer.toString(i));
 		}
 
 		shell.open();
@@ -76,7 +77,7 @@ public class SpaceTreeBuilding {
 	}
 
 	private static void hookMenu(final Graph g) {
-		MenuManager menuMgr = new MenuManager("#PopupMenu");
+		MenuManager menuMgr = new MenuManager();
 
 		Action parentAction = new Action() {
 			@Override
@@ -89,7 +90,7 @@ public class SpaceTreeBuilding {
 				}
 			}
 		};
-		parentAction.setText("use as parent");
+		parentAction.setText(Messages.SpaceTreeBuilding_UseAsParent);
 		menuMgr.add(parentAction);
 
 		Action childAction = new Action() {
@@ -103,7 +104,7 @@ public class SpaceTreeBuilding {
 				}
 			}
 		};
-		childAction.setText("use as child");
+		childAction.setText(Messages.SpaceTreeBuilding_UseAsChild);
 		menuMgr.add(childAction);
 
 		Action expandAction = new Action() {
@@ -116,7 +117,7 @@ public class SpaceTreeBuilding {
 				}
 			}
 		};
-		expandAction.setText("expand");
+		expandAction.setText(Messages.Expand);
 		menuMgr.add(expandAction);
 
 		Action collapseAction = new Action() {
@@ -129,7 +130,7 @@ public class SpaceTreeBuilding {
 				}
 			}
 		};
-		collapseAction.setText("collapse");
+		collapseAction.setText(Messages.Collapse);
 		menuMgr.add(collapseAction);
 
 		g.setMenu(menuMgr.createContextMenu(g));
