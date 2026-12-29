@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2005, 2023 IBM Corporation and others.
+ * Copyright (c) 2005, 2026 IBM Corporation and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -42,7 +42,6 @@ import org.eclipse.draw2d.text.TextFlow;
 public class TextFlowLargeExample {
 
 	static int keysTyped = 0;
-	static final boolean PERFORMANCE = false;
 	static FigureCanvas canvas;
 	static TextFlow target;
 	static FlowPage page;
@@ -82,10 +81,6 @@ public class TextFlowLargeExample {
 		if (((c <= 'Z') && (c >= 'A')) || ((c <= 'z') && (c >= 'a')) || (c == ' ')) {
 			if (target != null) {
 				target.setText(target.getText() + c);
-				if (PERFORMANCE && ((keysTyped % 10) == 0)) {
-					// System.out.println(KEYS_TYPED + " keys typed " + FlowPage.VALIDATIONS + "
-					// paints and layouts");
-				}
 				keysTyped++;
 			}
 		}

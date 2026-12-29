@@ -940,7 +940,6 @@ public class FlyoutPaletteComposite extends Composite {
 
 	private class TitleDragManager extends MouseAdapter implements Listener, MouseTrackListener {
 		protected boolean switchDock = false;
-		protected boolean dragging = false;
 		protected int threshold;
 
 		public TitleDragManager(Control ctrl) {
@@ -951,7 +950,6 @@ public class FlyoutPaletteComposite extends Composite {
 
 		@Override
 		public void handleEvent(Event event) {
-			dragging = true;
 			switchDock = false;
 			threshold = dock == PositionConstants.EAST ? Integer.MAX_VALUE / 2 : -1;
 			final Composite flyout = FlyoutPaletteComposite.this;
@@ -1022,9 +1020,6 @@ public class FlyoutPaletteComposite extends Composite {
 				if (switchDock) {
 					setDockLocation(PositionConstants.EAST_WEST & ~dock);
 				}
-				// mouse up is received by the tracker and by this listener, so we set dragging
-				// to be false
-				dragging = false;
 			}
 			tracker.dispose();
 		}

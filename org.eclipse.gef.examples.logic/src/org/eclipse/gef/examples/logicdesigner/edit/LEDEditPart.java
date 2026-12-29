@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2000 IBM Corporation and others.
+ * Copyright (c) 2000, 2026 IBM Corporation and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -12,15 +12,12 @@
  *******************************************************************************/
 package org.eclipse.gef.examples.logicdesigner.edit;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.eclipse.swt.accessibility.AccessibleControlEvent;
 import org.eclipse.swt.accessibility.AccessibleEvent;
 import org.eclipse.swt.graphics.Font;
-import org.eclipse.swt.graphics.Image;
 
 import org.eclipse.jface.resource.FontDescriptor;
 import org.eclipse.jface.resource.JFaceResources;
@@ -42,17 +39,7 @@ import org.eclipse.gef.examples.logicdesigner.model.LED;
  */
 public class LEDEditPart extends LogicEditPart {
 
-	private static Image LED_SEL_PRIM_BG;
-	private static Image LED_SEL_SECD_BG;
 	private static FontDescriptor ledDisplayFontDescriptor = null;
-
-	private static Image createImage(String name) {
-		try (InputStream stream = LEDFigure.class.getResourceAsStream(name)) {
-			return new Image(null, stream);
-		} catch (IOException ioe) {
-		}
-		return null;
-	}
 
 	@Override
 	protected AccessibleEditPart createAccessible() {
@@ -111,22 +98,6 @@ public class LEDEditPart extends LogicEditPart {
 			});
 		}
 		return super.getAdapter(key);
-	}
-
-	private static Image getBackgroundImage(int state) {
-		if (state == SELECTED_PRIMARY) {
-			if (LED_SEL_PRIM_BG == null) {
-				LED_SEL_PRIM_BG = createImage("icons/ledbgprim.gif"); //$NON-NLS-1$
-			}
-			return LED_SEL_PRIM_BG;
-		}
-		if (state == SELECTED) {
-			if (LED_SEL_SECD_BG == null) {
-				LED_SEL_SECD_BG = createImage("icons/ledbgsel.gif"); //$NON-NLS-1$
-			}
-			return LED_SEL_SECD_BG;
-		}
-		return null;
 	}
 
 	@Override
