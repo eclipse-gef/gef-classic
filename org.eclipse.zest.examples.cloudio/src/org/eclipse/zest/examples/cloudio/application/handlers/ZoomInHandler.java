@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2024 Stephan Schwiebert and others.
+ * Copyright (c) 2011, 2026 Stephan Schwiebert and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -9,20 +9,20 @@
  *
  * Contributors: Stephan Schwiebert - initial API and implementation
  ******************************************************************************/
-package org.eclipse.zest.examples.cloudio.application.actions;
+package org.eclipse.zest.examples.cloudio.application.handlers;
 
-import org.eclipse.jface.action.IAction;
+import org.eclipse.core.commands.ExecutionEvent;
 
 /**
  *
  * @author sschwieb
  *
  */
-public class ZoomResetAction extends AbstractTagCloudAction {
+public class ZoomInHandler extends AbstractTagCloudHandler {
 
 	@Override
-	public void run(IAction action) {
-		getViewer().zoomReset();
+	protected void doExecute(ExecutionEvent event) {
+		getViewer().zoomIn();
 	}
 
 }
