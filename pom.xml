@@ -344,7 +344,7 @@
 			<profile>
 				<id>2024-09</id>
 				<properties>
-					<target-platform>../org.eclipse.gef.baseline/gef-classic-3.21.0.target</target-platform>
+					<target-platform>../target-platform/GEF_classic-2024-09.target</target-platform>
 					<tycho.p2.baseline.skip>true</tycho.p2.baseline.skip>
 				</properties>
 			</profile>
