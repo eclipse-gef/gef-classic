@@ -25,6 +25,7 @@ import org.eclipse.zest.core.widgets.Graph;
 import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphItem;
 import org.eclipse.zest.core.widgets.GraphNode;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.algorithms.SpringLayoutAlgorithm;
 
 import org.eclipse.draw2d.ColorConstants;
@@ -101,7 +102,7 @@ public class CustomFigureGraphSnippet {
 	public static void main(String[] args) {
 		final Display d = new Display();
 		Shell shell = new Shell(d);
-		shell.setText("GraphSnippet11");
+		shell.setText(Messages.CustomFigureGraphSnippet_Title);
 		shell.setLayout(new FillLayout());
 		shell.setSize(400, 400);
 
@@ -133,11 +134,11 @@ public class CustomFigureGraphSnippet {
 		CGraphNode n = new CGraphNode(g, SWT.NONE, createPersonFigure(zx));
 		CGraphNode n2 = new CGraphNode(g, SWT.NONE, createPersonFigure(ibull));
 		GraphNode n3 = new GraphNode(g, SWT.NONE);
-		n3.setText("PDE");
+		n3.setText(Messages.CustomFigureGraphSnippet_PDE);
 		GraphNode n4 = new GraphNode(g, SWT.NONE);
-		n4.setText("Zest");
+		n4.setText(Messages.CustomFigureGraphSnippet_Zest);
 		GraphNode n5 = new GraphNode(g, SWT.NONE);
-		n5.setText("PDE Viz tool");
+		n5.setText(Messages.CustomFigureGraphSnippet_PDE_Viz_Tool);
 
 		new GraphConnection(g, SWT.NONE, n, n2);
 		new GraphConnection(g, SWT.NONE, n, n3);

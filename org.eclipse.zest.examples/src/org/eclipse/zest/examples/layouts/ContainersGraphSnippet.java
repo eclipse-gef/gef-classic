@@ -23,6 +23,7 @@ import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphContainer;
 import org.eclipse.zest.core.widgets.GraphNode;
 import org.eclipse.zest.core.widgets.ZestStyles;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.algorithms.SpringLayoutAlgorithm;
 
 import org.eclipse.draw2d.Figure;
@@ -44,13 +45,13 @@ public class ContainersGraphSnippet {
 	public static void main(String[] args) {
 		final Display d = new Display();
 		Shell shell = new Shell(d);
-		shell.setText("GraphSnippet11");
+		shell.setText(Messages.ContainersGraphSnippet_Title);
 		shell.setLayout(new FillLayout());
 		shell.setSize(400, 400);
 
 		final Graph g = new Graph(shell, SWT.NONE);
 
-		Image zx = new Image(d, "zxsnow.png");
+		Image zx = new Image(d, "zxsnow.png"); //$NON-NLS-1$
 		IFigure tooltip = new Figure();
 		tooltip.setBorder(new MarginBorder(5, 5, 5, 5));
 		FlowLayout layout = new FlowLayout(false);
@@ -58,19 +59,19 @@ public class ContainersGraphSnippet {
 		layout.setMinorAlignment(3);
 		tooltip.setLayoutManager(new FlowLayout(false));
 		tooltip.add(new ImageFigure(zx));
-		tooltip.add(new Label("Name: Chris Aniszczyk"));
-		tooltip.add(new Label("Location: Austin, Texas"));
+		tooltip.add(new Label(Messages.ContainersGraphSnippet_Tooltip_Name));
+		tooltip.add(new Label(Messages.ContainersGraphSnippet_Tooltip_Location));
 
 		GraphContainer c1 = new GraphContainer(g, SWT.NONE);
-		c1.setText("Canada");
+		c1.setText(Messages.ContainersGraphSnippet_ContainerIan);
 		GraphContainer c2 = new GraphContainer(g, SWT.NONE);
-		c2.setText("USA");
+		c2.setText(Messages.ContainersGraphSnippet_ContainerChris);
 
 		GraphNode n1 = new GraphNode(c1, SWT.NONE);
-		n1.setText("Ian B.");
+		n1.setText(Messages.ContainersGraphSnippet_NodeIan);
 		n1.setSize(200, 100);
 		GraphNode n2 = new GraphNode(c2, SWT.NONE);
-		n2.setText("Chris A.");
+		n2.setText(Messages.ContainersGraphSnippet_NodeChris);
 		n2.setTooltip(tooltip);
 
 		GraphConnection connection = new GraphConnection(g, ZestStyles.CONNECTIONS_DIRECTED, n1, n2);

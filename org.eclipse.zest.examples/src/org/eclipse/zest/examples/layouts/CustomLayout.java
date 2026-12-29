@@ -22,6 +22,7 @@ import org.eclipse.swt.widgets.Shell;
 import org.eclipse.zest.core.widgets.Graph;
 import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphNode;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.LayoutAlgorithm;
 import org.eclipse.zest.layouts.algorithms.AbstractLayoutAlgorithm;
 import org.eclipse.zest.layouts.interfaces.EntityLayout;
@@ -39,18 +40,18 @@ public class CustomLayout {
 	public static void main(String[] args) {
 		Display d = new Display();
 		Shell shell = new Shell(d);
-		shell.setText("Custom Layout Example");
+		shell.setText(Messages.CustomLayout_Title);
 		shell.setLayout(new FillLayout());
 		shell.setSize(400, 400);
 
 		Graph g = new Graph(shell, SWT.NONE);
 
 		GraphNode n = new GraphNode(g, SWT.NONE);
-		n.setText("Paper");
+		n.setText(Messages.Paper);
 		GraphNode n2 = new GraphNode(g, SWT.NONE);
-		n2.setText("Rock");
+		n2.setText(Messages.Rock);
 		GraphNode n3 = new GraphNode(g, SWT.NONE);
-		n3.setText("Scissors");
+		n3.setText(Messages.Scissors);
 		new GraphConnection(g, SWT.NONE, n, n2);
 		new GraphConnection(g, SWT.NONE, n2, n3);
 		new GraphConnection(g, SWT.NONE, n3, n);

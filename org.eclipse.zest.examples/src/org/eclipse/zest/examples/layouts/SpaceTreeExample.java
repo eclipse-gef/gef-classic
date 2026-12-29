@@ -30,6 +30,7 @@ import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphItem;
 import org.eclipse.zest.core.widgets.GraphNode;
 import org.eclipse.zest.core.widgets.ZestStyles;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.algorithms.SpaceTreeLayoutAlgorithm;
 
 import org.eclipse.draw2d.ColorConstants;
@@ -47,7 +48,7 @@ public class SpaceTreeExample {
 	public static void main(String[] args) {
 		Display d = new Display();
 		Shell shell = new Shell(d);
-		shell.setText("GraphSnippet1");
+		shell.setText(Messages.SpaceTreeExample_Title);
 		shell.setLayout(new FillLayout());
 		shell.setSize(400, 400);
 
@@ -66,7 +67,7 @@ public class SpaceTreeExample {
 
 		// g.setExpandCollapseManager(new DAGExpandCollapseManager());
 		// g.setLayoutAlgorithm(new TreeLayoutAlgorithm(), true);
-		createTree(g, "!", 5, 5);
+		createTree(g, Messages.SpaceTreeExample_Root, 5, 5);
 
 		hookMenu(g);
 
@@ -91,7 +92,7 @@ public class SpaceTreeExample {
 	}
 
 	private static void hookMenu(final Graph g) {
-		MenuManager menuMgr = new MenuManager("#PopupMenu");
+		MenuManager menuMgr = new MenuManager();
 		menuMgr.setRemoveAllWhenShown(true);
 		menuMgr.addMenuListener(SpaceTreeExample::fillContextMenu);
 		g.setMenu(menuMgr.createContextMenu(g));
@@ -109,7 +110,7 @@ public class SpaceTreeExample {
 							g.setExpanded(node, true);
 						}
 					};
-					expandAction.setText("expand");
+					expandAction.setText(Messages.Expand);
 					menuMgr.add(expandAction);
 				}
 				if (g.canCollapse(node)) {
@@ -119,7 +120,7 @@ public class SpaceTreeExample {
 							g.setExpanded(node, false);
 						}
 					};
-					collapseAction.setText("collapse");
+					collapseAction.setText(Messages.Collapse);
 					menuMgr.add(collapseAction);
 				}
 				Action disposeAction = new Action() {
@@ -128,7 +129,7 @@ public class SpaceTreeExample {
 						node.dispose();
 					}
 				};
-				disposeAction.setText("dispose");
+				disposeAction.setText(Messages.SpaceTreeExample_Dispose);
 				menuMgr.add(disposeAction);
 
 				Action asSourceAction = new Action() {
@@ -138,7 +139,7 @@ public class SpaceTreeExample {
 						addConnection();
 					}
 				};
-				asSourceAction.setText("use as source");
+				asSourceAction.setText(Messages.SpaceTreeExample_UseAsSource);
 				menuMgr.add(asSourceAction);
 
 				Action asTargetAction = new Action() {
@@ -148,7 +149,7 @@ public class SpaceTreeExample {
 						addConnection();
 					}
 				};
-				asTargetAction.setText("use as target");
+				asTargetAction.setText(Messages.SpaceTreeExample_UseAsTarget);
 				menuMgr.add(asTargetAction);
 			}
 			if (selection.get(0) instanceof GraphConnection) {
@@ -159,7 +160,7 @@ public class SpaceTreeExample {
 						connection.dispose();
 					}
 				};
-				removeAction.setText("remove");
+				removeAction.setText(Messages.SpaceTreeExample_RemoveNode);
 				menuMgr.add(removeAction);
 			}
 		}
@@ -168,10 +169,10 @@ public class SpaceTreeExample {
 				@Override
 				public void run() {
 					GraphNode n = new GraphNode(g, SWT.NONE);
-					n.setText("new!");
+					n.setText(Messages.SpaceTreeExample_NewNode);
 				}
 			};
-			addNode.setText("add node");
+			addNode.setText(Messages.SpaceTreeExample_AddNode);
 			menuMgr.add(addNode);
 
 			if (!changesSeries) {
@@ -182,7 +183,7 @@ public class SpaceTreeExample {
 						changesSeries = true;
 					}
 				};
-				startChangesSeries.setText("start changes");
+				startChangesSeries.setText(Messages.SpaceTreeExample_StartChanges);
 				menuMgr.add(startChangesSeries);
 			} else {
 				Action endChangesSeries = new Action() {
@@ -192,7 +193,7 @@ public class SpaceTreeExample {
 						changesSeries = false;
 					}
 				};
-				endChangesSeries.setText("end changes");
+				endChangesSeries.setText(Messages.SpaceTreeExample_EndChanges);
 				menuMgr.add(endChangesSeries);
 			}
 		}

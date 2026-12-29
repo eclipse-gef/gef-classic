@@ -27,6 +27,7 @@ import org.eclipse.zest.core.widgets.GraphContainer;
 import org.eclipse.zest.core.widgets.GraphNode;
 import org.eclipse.zest.core.widgets.IContainer;
 import org.eclipse.zest.core.widgets.ZestStyles;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.algorithms.SpringLayoutAlgorithm;
 
 import org.eclipse.draw2d.IFigure;
@@ -44,16 +45,16 @@ public class UMLExample {
 	private static Graph g;
 
 	public static IFigure createClassFigure1(Font classFont, Image classImage, Image publicField, Image privateField) {
-		Label classLabel1 = new Label("Table", classImage);
+		Label classLabel1 = new Label(Messages.UMLExample_ClassTable, classImage);
 		classLabel1.setFont(classFont);
 
 		UMLClassFigure classFigure = new UMLClassFigure(classLabel1);
-		Label attribute1 = new Label("columns: Column[]", privateField);
+		Label attribute1 = new Label(Messages.UMLExample_AttributeColumn, privateField);
 
-		Label attribute2 = new Label("rows: Row[]", privateField);
+		Label attribute2 = new Label(Messages.UMLExample_AttributeRow, privateField);
 
-		Label method1 = new Label("getColumns(): Column[]", publicField);
-		Label method2 = new Label("getRows(): Row[]", publicField);
+		Label method1 = new Label(Messages.UMLExample_MethodGetColumns, publicField);
+		Label method2 = new Label(Messages.UMLExample_MethodGetRows, publicField);
 		classFigure.getAttributesCompartment().add(attribute1);
 		classFigure.getAttributesCompartment().add(attribute2);
 		classFigure.getMethodsCompartment().add(method1);
@@ -64,15 +65,15 @@ public class UMLExample {
 	}
 
 	public static IFigure createClassFigure2(Font classFont, Image classImage, Image publicField, Image privateField) {
-		Label classLabel2 = new Label("Column", classImage);
+		Label classLabel2 = new Label(Messages.UMLExample_ClassColumn, classImage);
 		classLabel2.setFont(classFont);
 
 		UMLClassFigure classFigure = new UMLClassFigure(classLabel2);
-		Label attribute3 = new Label("columnID: int", privateField);
-		Label attribute4 = new Label("items: List", privateField);
+		Label attribute3 = new Label(Messages.UMLExample_AttributeColumnID, privateField);
+		Label attribute4 = new Label(Messages.UMLExample_AttributeItems, privateField);
 
-		Label method3 = new Label("getColumnID(): int", publicField);
-		Label method4 = new Label("getItems(): List", publicField);
+		Label method3 = new Label(Messages.UMLExample_MethodGetColumnID, publicField);
+		Label method4 = new Label(Messages.UMLExample_MethodGetItems, publicField);
 
 		classFigure.getAttributesCompartment().add(attribute3);
 		classFigure.getAttributesCompartment().add(attribute4);
@@ -108,17 +109,17 @@ public class UMLExample {
 		shell.setSize(400, 400);
 		classColor = new Color(255, 255, 206);
 
-		Font classFont = new Font(null, "Arial", 12, SWT.BOLD);
-		Image classImage = new Image(Display.getDefault(), UMLClassFigure.class.getResourceAsStream("class_obj.gif"));
+		Font classFont = new Font(null, "Arial", 12, SWT.BOLD); //$NON-NLS-1$
+		Image classImage = new Image(Display.getDefault(), UMLClassFigure.class.getResourceAsStream("class_obj.gif")); //$NON-NLS-1$
 		Image privateField = new Image(Display.getDefault(),
-				UMLClassFigure.class.getResourceAsStream("field_private_obj.gif"));
+				UMLClassFigure.class.getResourceAsStream("field_private_obj.gif")); //$NON-NLS-1$
 		Image publicField = new Image(Display.getDefault(),
-				UMLClassFigure.class.getResourceAsStream("methpub_obj.gif"));
+				UMLClassFigure.class.getResourceAsStream("methpub_obj.gif")); //$NON-NLS-1$
 
 		g = new Graph(shell, SWT.NONE);
 		g.setConnectionStyle(ZestStyles.CONNECTIONS_DIRECTED);
 		GraphContainer c = new GraphContainer(g, SWT.NONE);
-		c.setText("A UML Container");
+		c.setText(Messages.UMLExample_ContainerTitle);
 		UMLNode n = new UMLNode(c, SWT.NONE, createClassFigure1(classFont, classImage, publicField, privateField));
 
 		GraphNode n1 = new UMLNode(g, SWT.NONE, createClassFigure1(classFont, classImage, publicField, privateField));

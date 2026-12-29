@@ -50,10 +50,10 @@ public class LayoutExample {
 		root.setText(Messages.Root);
 		for (int i = 0; i < 3; i++) {
 			GraphNode n = new GraphNode(g, SWT.NONE);
-			n.setText(Messages.bind(Messages.LayoutExample_Node1, i));
+			n.setText(Messages.bind(Messages.OneOfX, i));
 			for (int j = 0; j < 3; j++) {
 				GraphNode n2 = new GraphNode(g, SWT.NONE);
-				n2.setText(Messages.bind(Messages.LayoutExample_Node2, j));
+				n2.setText(Messages.bind(Messages.TwoOfX, j));
 				new GraphConnection(g, SWT.NONE, n, n2);
 			}
 			new GraphConnection(g, SWT.NONE, root, n);

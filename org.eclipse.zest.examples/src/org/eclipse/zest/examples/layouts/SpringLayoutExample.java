@@ -19,9 +19,11 @@ import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Shell;
 
 import org.eclipse.jface.layout.GridDataFactory;
+import org.eclipse.osgi.util.NLS;
 import org.eclipse.zest.core.widgets.Graph;
 import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphNode;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.LayoutAlgorithm;
 import org.eclipse.zest.layouts.algorithms.SpringLayoutAlgorithm;
 
@@ -34,26 +36,26 @@ public class SpringLayoutExample {
 		// Create the shell
 		Display d = new Display();
 		Shell shell = new Shell(d);
-		shell.setText("GraphSnippet1");
+		shell.setText(Messages.SpringLayoutExample_Title);
 		shell.setLayout(new GridLayout(2, false));
 		shell.setSize(500, 500);
 
 		final Graph g = new Graph(shell, SWT.BORDER);
 		g.setSize(500, 500);
 		GraphNode root = new GraphNode(g, SWT.NONE);
-		root.setText("Root");
+		root.setText(Messages.Root);
 		for (int i = 0; i < 3; i++) {
 			GraphNode n = new GraphNode(g, SWT.NONE);
-			n.setText("1 - " + i);
+			n.setText(NLS.bind(Messages.OneOfX, i));
 			for (int j = 0; j < 3; j++) {
 				GraphNode n2 = new GraphNode(g, SWT.NONE);
-				n2.setText("2 - " + j);
+				n2.setText(NLS.bind(Messages.TwoOfX, j));
 				new GraphConnection(g, SWT.NONE, n, n2).setWeight(-1);
 			}
 			new GraphConnection(g, SWT.NONE, root, n);
 		}
 		GridDataFactory.fillDefaults().grab(true, true).applyTo(g);
-		new Button(shell, SWT.PUSH).setText("Push Me");
+		new Button(shell, SWT.PUSH).setText(Messages.SpringLayoutExample_PushMe);
 
 		final LayoutAlgorithm layoutAlgorithm = new SpringLayoutAlgorithm();
 

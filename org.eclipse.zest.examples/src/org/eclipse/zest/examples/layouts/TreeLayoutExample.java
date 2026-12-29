@@ -26,12 +26,14 @@ import org.eclipse.swt.widgets.Shell;
 
 import org.eclipse.jface.action.Action;
 import org.eclipse.jface.action.MenuManager;
+import org.eclipse.osgi.util.NLS;
 import org.eclipse.zest.core.widgets.DAGExpandCollapseManager;
 import org.eclipse.zest.core.widgets.DefaultSubgraph;
 import org.eclipse.zest.core.widgets.Graph;
 import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphItem;
 import org.eclipse.zest.core.widgets.GraphNode;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.algorithms.TreeLayoutAlgorithm;
 
 import org.eclipse.draw2d.geometry.Dimension;
@@ -44,7 +46,7 @@ public class TreeLayoutExample {
 		// Create the shell
 		Display d = new Display();
 		Shell shell = new Shell(d);
-		shell.setText("TreeLayoutExample");
+		shell.setText(Messages.TreeLayoutExample_Title);
 		GridLayout gridLayout = new GridLayout();
 		gridLayout.numColumns = 10;
 		shell.setLayout(gridLayout);
@@ -60,18 +62,18 @@ public class TreeLayoutExample {
 		g.setSize(500, 500);
 
 		GraphNode root = new GraphNode(g, SWT.NONE);
-		root.setText("Root");
+		root.setText(Messages.Root);
 
 		GraphNode lastNode = null;
 		for (int i = 0; i < 3; i++) {
 			GraphNode n = new GraphNode(g, SWT.NONE);
-			n.setText("1 - " + i);
+			n.setText(NLS.bind(Messages.OneOfX, i));
 			if (lastNode != null) {
 				new GraphConnection(g, SWT.NONE, n, lastNode).setDirected(true);
 			}
 			for (int j = 0; j < 1; j++) {
 				GraphNode n2 = new GraphNode(g, SWT.NONE);
-				n2.setText("2 - " + j);
+				n2.setText(NLS.bind(Messages.TwoOfX, i));
 				GraphConnection c = new GraphConnection(g, SWT.NONE, n, n2);
 				c.setWeight(-1);
 				c.setDirected(true);
@@ -84,17 +86,17 @@ public class TreeLayoutExample {
 		hookMenu(g);
 
 		final Button buttonTopDown = new Button(shell, SWT.FLAT);
-		buttonTopDown.setText("TOP_DOWN");
+		buttonTopDown.setText(Messages.TopDown);
 
 		final Button buttonBottomUp = new Button(shell, SWT.FLAT);
-		buttonBottomUp.setText("BOTTOM_UP");
+		buttonBottomUp.setText(Messages.BottomUp);
 		buttonBottomUp.setLayoutData(new GridData());
 
 		final Button buttonLeftRight = new Button(shell, SWT.FLAT);
-		buttonLeftRight.setText("LEFT_RIGHT");
+		buttonLeftRight.setText(Messages.LeftRight);
 
 		final Button buttonRightLeft = new Button(shell, SWT.FLAT);
-		buttonRightLeft.setText("RIGHT_LEFT");
+		buttonRightLeft.setText(Messages.RightLeft);
 
 		SelectionAdapter buttonListener = new SelectionAdapter() {
 			@Override
@@ -121,7 +123,7 @@ public class TreeLayoutExample {
 		buttonRightLeft.addSelectionListener(buttonListener);
 
 		final Button resizeButton = new Button(shell, SWT.CHECK);
-		resizeButton.setText("Resize");
+		resizeButton.setText(Messages.TreeLayoutExample_Resize);
 		resizeButton.addSelectionListener(new SelectionAdapter() {
 			@Override
 			public void widgetSelected(SelectionEvent e) {
@@ -130,7 +132,7 @@ public class TreeLayoutExample {
 		});
 
 		final Button nodeSpaceButton = new Button(shell, SWT.CHECK);
-		nodeSpaceButton.setText("Set node space");
+		nodeSpaceButton.setText(Messages.TreeLayoutExample_SetNodeSpace);
 		nodeSpaceButton.addSelectionListener(new SelectionAdapter() {
 			@Override
 			public void widgetSelected(SelectionEvent e) {
@@ -147,7 +149,7 @@ public class TreeLayoutExample {
 	}
 
 	private static void hookMenu(final Graph g) {
-		MenuManager menuMgr = new MenuManager("#PopupMenu");
+		MenuManager menuMgr = new MenuManager();
 
 		Action expandAction = new Action() {
 			@Override
@@ -159,7 +161,7 @@ public class TreeLayoutExample {
 				}
 			}
 		};
-		expandAction.setText("expand");
+		expandAction.setText(Messages.Expand);
 		menuMgr.add(expandAction);
 
 		Action collapseAction = new Action() {
@@ -172,7 +174,7 @@ public class TreeLayoutExample {
 				}
 			}
 		};
-		collapseAction.setText("collapse");
+		collapseAction.setText(Messages.Collapse);
 		menuMgr.add(collapseAction);
 
 		g.setMenu(menuMgr.createContextMenu(g));

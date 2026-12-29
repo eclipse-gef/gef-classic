@@ -20,6 +20,7 @@ import org.eclipse.zest.core.widgets.Graph;
 import org.eclipse.zest.core.widgets.GraphConnection;
 import org.eclipse.zest.core.widgets.GraphNode;
 import org.eclipse.zest.core.widgets.ZestStyles;
+import org.eclipse.zest.examples.Messages;
 import org.eclipse.zest.layouts.algorithms.SugiyamaLayoutAlgorithm;
 
 /**
@@ -34,24 +35,25 @@ public class SugiyamaLayoutExample {
 		Shell shell = new Shell(d);
 		shell.setLayout(new FillLayout());
 		shell.setSize(400, 400);
+		shell.setText(Messages.SugiyamaLayoutExample_Title);
 
 		Graph g = new Graph(shell, SWT.NONE);
 		g.setConnectionStyle(ZestStyles.CONNECTIONS_DIRECTED);
 
 		GraphNode coal = new GraphNode(g, SWT.NONE);
-		coal.setText("Coal");
+		coal.setText(Messages.SugiyamaLayoutExample_Coal);
 		GraphNode ore = new GraphNode(g, SWT.NONE);
-		ore.setText("Ore");
+		ore.setText(Messages.SugiyamaLayoutExample_Ore);
 		GraphNode stone = new GraphNode(g, SWT.NONE);
-		stone.setText("Stone");
+		stone.setText(Messages.SugiyamaLayoutExample_Stone);
 		GraphNode metal = new GraphNode(g, SWT.NONE);
-		metal.setText("Metal");
+		metal.setText(Messages.SugiyamaLayoutExample_Metal);
 		GraphNode concrete = new GraphNode(g, SWT.NONE);
-		concrete.setText("Concrete");
+		concrete.setText(Messages.SugiyamaLayoutExample_Concrete);
 		GraphNode machine = new GraphNode(g, SWT.NONE);
-		machine.setText("Machine");
+		machine.setText(Messages.SugiyamaLayoutExample_Machine);
 		GraphNode building = new GraphNode(g, SWT.NONE);
-		building.setText("Building");
+		building.setText(Messages.SugiyamaLayoutExample_Building);
 
 		new GraphConnection(g, SWT.NONE, coal, metal);
 		new GraphConnection(g, SWT.NONE, coal, concrete);
