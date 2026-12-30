@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2024 Stephan Schwiebert and others.
+ * Copyright (c) 2011, 2026 Stephan Schwiebert and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -9,7 +9,7 @@
  *
  * Contributors: Stephan Schwiebert - initial API and implementation
  ******************************************************************************/
-package org.eclipse.zest.examples.cloudio.application.actions;
+package org.eclipse.zest.examples.cloudio.application.handlers;
 
 import java.io.File;
 
@@ -18,7 +18,7 @@ import org.eclipse.swt.graphics.ImageData;
 import org.eclipse.swt.graphics.ImageLoader;
 import org.eclipse.swt.widgets.FileDialog;
 
-import org.eclipse.jface.action.IAction;
+import org.eclipse.core.commands.ExecutionEvent;
 import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.zest.examples.cloudio.application.Messages;
 
@@ -27,10 +27,10 @@ import org.eclipse.zest.examples.cloudio.application.Messages;
  * @author sschwieb
  *
  */
-public class ExportImageAction extends AbstractTagCloudAction {
+public class ExportImageHandler extends AbstractTagCloudHandler {
 
 	@Override
-	public void run(IAction action) {
+	protected void doExecute(ExecutionEvent event) {
 		FileDialog dialog = new FileDialog(getShell(), SWT.SAVE);
 		dialog.setFileName(Messages.ExportImageAction_FileName);
 		dialog.setText(Messages.ExportImageAction_Text);

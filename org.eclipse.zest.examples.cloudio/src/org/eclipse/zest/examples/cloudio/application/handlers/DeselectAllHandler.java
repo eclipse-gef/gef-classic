@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2024 Stephan Schwiebert and others.
+ * Copyright (c) 2011, 2026 Stephan Schwiebert and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -9,11 +9,9 @@
  *
  * Contributors: Stephan Schwiebert - initial API and implementation
  ******************************************************************************/
-package org.eclipse.zest.examples.cloudio.application.actions;
+package org.eclipse.zest.examples.cloudio.application.handlers;
 
-import java.util.List;
-
-import org.eclipse.jface.action.IAction;
+import org.eclipse.core.commands.ExecutionEvent;
 import org.eclipse.jface.viewers.StructuredSelection;
 
 /**
@@ -21,12 +19,11 @@ import org.eclipse.jface.viewers.StructuredSelection;
  * @author sschwieb
  *
  */
-public class SelectAllAction extends AbstractTagCloudAction {
+public class DeselectAllHandler extends AbstractTagCloudHandler {
 
 	@Override
-	public void run(IAction action) {
-		StructuredSelection selection = new StructuredSelection((List<?>) getViewer().getInput());
+	protected void doExecute(ExecutionEvent event) {
+		StructuredSelection selection = new StructuredSelection();
 		getViewer().setSelection(selection);
 	}
-
 }

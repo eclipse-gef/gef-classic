@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2024 Stephan Schwiebert and others.
+ * Copyright (c) 2011, 2026 Stephan Schwiebert and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -9,12 +9,12 @@
  *
  * Contributors: Stephan Schwiebert - initial API and implementation
  ******************************************************************************/
-package org.eclipse.zest.examples.cloudio.application.actions;
+package org.eclipse.zest.examples.cloudio.application.handlers;
 
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.FileDialog;
 
-import org.eclipse.jface.action.IAction;
+import org.eclipse.core.commands.ExecutionEvent;
 import org.eclipse.zest.examples.cloudio.application.Messages;
 import org.eclipse.zest.examples.cloudio.application.data.TypeCollector;
 
@@ -23,10 +23,10 @@ import org.eclipse.zest.examples.cloudio.application.data.TypeCollector;
  * @author sschwieb
  *
  */
-public class LoadStopWordsAction extends AbstractTagCloudAction {
+public class LoadStopWordsHandler extends AbstractTagCloudHandler {
 
 	@Override
-	public void run(IAction action) {
+	protected void doExecute(ExecutionEvent event) {
 		FileDialog dialog = new FileDialog(getShell(), SWT.OPEN);
 		dialog.setText(Messages.LoadStopWordsAction_Text);
 		String sourceFile = dialog.open();
