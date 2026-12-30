@@ -355,6 +355,12 @@ public class CloudOptionsComposite extends Composite {
 		bg.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, false));
 		bg.setText(Messages.CloudOptionsComposite_Background);
 		bg.setImage(createImageFromColor(viewer.getCloud().getBackground().getRGB(), 16));
+		bg.addDisposeListener(event -> {
+			Button widget = (Button) event.widget;
+			if (widget.getImage() != null) {
+				widget.getImage().dispose();
+			}
+		});
 		bg.addSelectionListener(new SelectionListener() {
 
 			@Override
@@ -383,6 +389,12 @@ public class CloudOptionsComposite extends Composite {
 		sel.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, false));
 		sel.setText(Messages.CloudOptionsComposite_Selection);
 		sel.setImage(createImageFromColor(viewer.getCloud().getSelectionColor().getRGB(), 16));
+		sel.addDisposeListener(event -> {
+			Button widget = (Button) event.widget;
+			if (widget.getImage() != null) {
+				widget.getImage().dispose();
+			}
+		});
 		sel.addSelectionListener(new SelectionListener() {
 
 			@Override
